@@ -239,7 +239,7 @@ atômicos: uma mudança concluída por commit.
 
 ## Tooling de IA (claude-kit)
 
-Agentes, regras e skills vêm do `claude-kit` (`@felipe-sant/claude-kit`), copiados para `.claude/` pelo `ai-sync`: não os edite à mão aqui. Problema neles vira issue no repositório do kit, como manda `.claude/rules/feedback-standard.md`. O fluxo do time (`/team-setup`) está nas regras e nas skills instaladas; abaixo só o que é deste projeto:
+Agentes, regras e skills vêm do `claude-kit` (`@felipe-sant/claude-kit`), copiados para `.claude/` pelo `ai-sync`: não os edite à mão aqui. Para atualizar, suba a versão do pacote em `devDependencies` e rode `npm run ai:sync`. Problema neles vira issue no repositório do kit, como manda `.claude/rules/feedback-standard.md`. O fluxo do time (`/team-setup`) está nas regras e nas skills instaladas; abaixo só o que é deste projeto:
 
 - **Base das branches:** o trabalho nasce de `origin/staging` (`hotfix/*` nasce de `origin/main`), e todo PR vai para a `staging`.
 - **TDD só para lógica e comportamento** (funções, hooks, store, comportamento de componente e página, textos nos três idiomas, bug com o teste que reproduz primeiro). Aparência (CSS, hover, espaçamento) não entra em TDD.
