@@ -110,6 +110,6 @@ O `npm run build` já roda o `typecheck`. Mudança de tela também se confere no
 
 ## Uso de IA e revisão humana
 
-O projeto usa o Claude Code como parceiro de desenvolvimento e deixa isso à vista: os commits levam o trailer `Co-Authored-By` e os PRs, a assinatura da ferramenta. A política completa está na seção "Como este projeto é feito" do [`README.md`](README.md#como-este-projeto-é-feito) e os agentes são descritos em [`.claude/README.md`](.claude/README.md).
+O projeto usa o Claude Code como parceiro de desenvolvimento e deixa isso à vista: os commits levam o trailer `Co-Authored-By` e os PRs, a assinatura da ferramenta. A política completa está na seção "Como este projeto é feito" do [`README.md`](README.md#como-este-projeto-é-feito) e os agentes vêm do [claude-kit](https://github.com/felipe-sant/claude-kit) e são descritos na seção "Tooling de IA" do [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
 
 Como o projeto tem um único autor, a revisão do agente não substitui a leitura humana: o item "Revisão humana feita" do template de PR registra o que foi lido, testado ou corrigido à mão antes do merge.

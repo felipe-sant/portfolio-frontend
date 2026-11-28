@@ -5,7 +5,6 @@ Este arquivo é só um ponto de entrada. Ele diz onde ler cada coisa e não repe
 ## Fonte da verdade
 
 - [`.claude/CLAUDE.md`](.claude/CLAUDE.md): regras e convenções de código, teste, rotas, i18n, estado e estilo. Em caso de divergência vale o `.claude/CLAUDE.md`.
-- [`.claude/README.md`](.claude/README.md): agentes, skills e o fluxo de trabalho com IA.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): branches, commits, issues e pull requests.
 - [`README.md`](README.md): visão geral do projeto para pessoas.
 - [`docs/README.md`](docs/README.md): índice da documentação.
@@ -53,4 +52,4 @@ Estrutura e convenções de pastas em [`docs/architecture/code-structure.md`](do
 
 ## Fluxo de trabalho
 
-O trabalho segue TDD com agentes, descrito em [`.claude/README.md`](.claude/README.md). Branch, commit e pull request seguem o [`CONTRIBUTING.md`](CONTRIBUTING.md).
+O trabalho segue TDD com agentes, com os agentes do claude-kit, descrito na seção "Tooling de IA" do [`.claude/CLAUDE.md`](.claude/CLAUDE.md). Branch, commit e pull request seguem o [`CONTRIBUTING.md`](CONTRIBUTING.md).

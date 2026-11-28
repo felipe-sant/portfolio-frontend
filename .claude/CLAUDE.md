@@ -112,7 +112,7 @@ Regras por área; o mecanismo de cada uma está em `docs/` (tabela "Onde ler mai
   `<h1>` e conteúdo nos três idiomas e os E2E dos fluxos; detalhe da tela em `docs/screens/<tela>.md#implementação`.
 - **Componentes** (`src/components/Nome.tsx`, PascalCase sem sufixo; CSS Module em
   `src/styles/components/nome.module.css`; teste em `src/components/test/Nome.test.tsx`; skill
-  `react-component-scaffold`): `<Nome>Props` local, `export default`, sem rota própria, texto fixo em `common` ou por
+  `react-component`): `<Nome>Props` local, `export default`, sem rota própria, texto fixo em `common` ou por
   prop. O lint acusa `role="status"` literal: passe `role={"status"}`. Controle de formulário tem borda
   `--border-control`, nunca `--border-subtle`. Catálogo (acrescente o componente novo): `docs/architecture/components.md`.
 - **Estilo** (`src/styles/pages/<nome>.module.css`, `src/styles/components/<nome>.module.css`): CSS Module usa as custom
@@ -237,21 +237,13 @@ atômicos: uma mudança concluída por commit.
 - **Todo PR para a `staging` traz um changeset** (`npm run changeset`; `-- --empty` só para o que não altera a versão);
   `hotfix/*` leva `patch` e roda `npm run changeset:version`.
 
-## Tooling de IA (agents, skills e spec-driven)
+## Tooling de IA (claude-kit)
 
-Papéis e skills: [`.claude/README.md`](README.md). Fluxo de TDD: `sdd` → `executor` → verificação manual do PO →
-`reviewer` → `qa` → `reviewer` → `tester` → `reviewer`. Regras do fluxo:
+Agentes, regras e skills vêm do `claude-kit` (`@felipe-sant/claude-kit`), copiados para `.claude/` pelo `ai-sync`: não os edite à mão aqui. Problema neles vira issue no repositório do kit, como manda `.claude/rules/feedback-standard.md`. O fluxo do time (`/team-setup`) está nas regras e nas skills instaladas; abaixo só o que é deste projeto:
 
-- **TDD só para lógica e comportamento** (funções, hooks, store, comportamento de componente e página, textos nos três
-  idiomas, bug com o teste que reproduz primeiro). Aparência (CSS, hover, espaçamento) não entra em TDD.
-- **Estado vermelho nunca é commitado** nem enviado: ele vive só no working tree entre o teste e o código, e o push só
-  acontece no fim do fluxo, depois do último `reviewer`.
-- **Feature com tela:** ao fim do `executor`, a sessão principal sobe a aplicação (`npm run dev`), o PO verifica à mão e
-  pede ajustes, e só depois o fluxo segue para o `reviewer`.
-- **Pedidos de correção:** quem encontra problema devolve por responsável (`executor` para código, `qa` para E2E,
-  `tester` para teste de unidade, `sdd` para spec); a sessão principal despacha o responsável, chama o `reviewer` para
-  revisar só a correção e repete até não restar bloqueante. O `executor` não faz push nem abre PR nesse fluxo.
-- **`.specs/`:** specs em `.specs/features/<slug>/` e `.specs/bugs/<slug>/`, a partir de `.specs/_template/`; a
-  spec nasce na branch da feature, criada pelo `sdd` e commitada nela, e viaja com o PR; ao chegar em `implementada`
-  ela permanece versionada, como contexto para tarefas futuras. O estado vive no `**Status:**` do `spec.md`
-  (`rascunho` → `em-revisao` → `aprovada` → `em-andamento` → `implementada`); só humano promove para `aprovada`.
+- **Base das branches:** o trabalho nasce de `origin/staging` (`hotfix/*` nasce de `origin/main`), e todo PR vai para a `staging`.
+- **TDD só para lógica e comportamento** (funções, hooks, store, comportamento de componente e página, textos nos três idiomas, bug com o teste que reproduz primeiro). Aparência (CSS, hover, espaçamento) não entra em TDD.
+- **Estado vermelho nunca é commitado** nem enviado.
+- **Feature com tela:** antes da revisão, suba a aplicação (`npm run dev`) para o PO verificar à mão e pedir ajustes.
+- **Especificações:** ficam em `.specs/`, no formato do kit (um arquivo por branch, `.specs/<branch>.md`). As antigas, em `.specs/features/` e `.specs/bugs/`, permanecem como contexto histórico.
+- **Proteções:** os hooks do kit bloqueiam commit e push em `staging`/`main`, push forçado e `rm` recursivo, e rodam `prettier` e `oxlint` no arquivo editado. Para contornar, o PO define `CLAUDE_KIT_HOOKS_OFF=1`; o agente não altera `settings.json` para se liberar.

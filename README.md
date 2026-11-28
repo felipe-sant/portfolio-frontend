@@ -23,7 +23,7 @@ Entrega da Fatec: [site no GitHub Pages](https://fatec-jacarei-dsm-portfolio.git
 Uso o Claude Code como parceiro de desenvolvimento e deixo isso à vista: os commits levam o trailer `Co-Authored-By` e os PRs, a assinatura da ferramenta.
 
 - **Decisão minha:** escopo, prioridade, aprovação de cada spec e o merge.
-- **Proposta e implementação da IA:** a spec, o código e os testes, por agentes com papéis separados, descritos em [`.claude/README.md`](.claude/README.md).
+- **Proposta e implementação da IA:** a spec, o código e os testes, por agentes com papéis separados, vindos do [claude-kit](https://github.com/felipe-sant/claude-kit) e descritos na seção "Tooling de IA" do [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
 - **Antes do merge:** build, lint, testes e E2E no CI; revisão por um agente; em mudança de tela, rodo a aplicação e confiro à mão; e leio cada PR antes de mesclar.
 
 O projeto tem um único autor, então a revisão automática é feita por um agente do mesmo modelo e não há uma segunda pessoa aprovando. O que sustenta a qualidade é eu ler e testar o que a IA gera, e o template de PR pede esse registro.
