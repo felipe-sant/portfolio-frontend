@@ -42,7 +42,7 @@ verificado no navegador real (#55). O `axe.run` é lento no `jsdom`; o `testTime
 Cada formato de teste tem seu jeito: página renderizada direto, árvore de rotas em
 `createMemoryRouter` (para verificar a rota `*`, por exemplo), layout com `<Outlet />` preenchido
 por rota-filha, módulo com `fetch` stubado via `vi.stubGlobal`, componente com interação
-(`user-event`), hook com `renderHook` e função pura. A skill `vitest-specialist` traz um trecho de
+(`user-event`), hook com `renderHook` e função pura. A skill `unit-component-testing` do claude-kit traz um trecho de
 cada formato.
 
 Ficam sem teste `src/entry-client.tsx`, que só procura o `#root` do `index.html` e chama

@@ -139,15 +139,12 @@ roda `npx lint-staged`, que, conforme `.lintstagedrc.json`, aplica `oxlint --fix
 
 ### Proteções de IA (hooks do Claude Code)
 
-Além do Husky, `.claude/settings.json` liga hooks que valem só para sessões do Claude Code (não rodam
-no CI nem no Git). `.claude/hooks/guardBash.ts` (`PreToolUse` em `Bash`) bloqueia `git commit` e
-`git push` com a branch `staging` ou `main` ativa, `git push` com destino `staging` ou `main`,
-`git push --force`/`-f` em qualquer branch (`--force-with-lease` é permitido) e `rm` recursivo.
-`.claude/hooks/formatFile.ts` (`PostToolUse` em `Edit|Write|MultiEdit`) roda `prettier --write` e, em
-`.ts`/`.tsx`, `oxlint` só no arquivo editado. Nenhum hook roda teste automatizado. Os scripts rodam
-com `tsx` (`npx tsx --tsconfig tsconfig.node.json`) e a lógica fica em `scripts/claudeHooks/`, testada
-em `scripts/test/`. Para contornar, o PO desativa o hook em `.claude/settings.local.json`; o agente não
-altera `settings.json` para se liberar. Detalhe em [`.claude/README.md`](../../.claude/README.md).
+Além do Husky, `.claude/settings.json` liga hooks do claude-kit que valem só para sessões do Claude Code (não rodam
+no CI nem no Git). Um deles bloqueia `git commit` e `git push` com a branch `staging` ou `main` ativa, `git push` com
+destino `staging` ou `main`, `git push --force`/`-f` e `rm` recursivo; o outro roda `prettier --write` e, em
+`.ts`/`.tsx`, `oxlint` só no arquivo editado. Nenhum hook roda teste automatizado. Para contornar, o PO define
+`CLAUDE_KIT_HOOKS_OFF=1` no terminal ou em `.claude/settings.local.json`; o agente não altera `settings.json` para se
+liberar.
 
 ## Referência de comandos (lista do agente)
 

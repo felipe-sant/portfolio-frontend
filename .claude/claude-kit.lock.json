@@ -1,0 +1,185 @@
+{
+    "files": {
+        ".claude/agents/designer.md": {
+            "hash": "77219a8b08c1124bb9302926da88411060fc25746c55fa7cd0b6311ed5e1a8e4",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-backend.md": {
+            "hash": "79897e298d4305a0da7206b382895cde6f86d9530a221d64dcc470a9d924c4e8",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-database.md": {
+            "hash": "103385777115dfa76220d443910a5377f9ce72ab62e48e74f65a1134ecd16f73",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-devops.md": {
+            "hash": "686f20fb9ff6d203d4c233f1359fd868377976c995dd85b52bd7e602eab1a551",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-doc.md": {
+            "hash": "fc8e889623523dab8c8aa59ffef2d602d4410e26db21141973c2c035bb02dcf8",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-frontend.md": {
+            "hash": "27056e39c9893df5a120365bfb3d1293c1d894a35c391a0c927199cad33ad733",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-fullstack.md": {
+            "hash": "5f74baca0857a4d6afcb2a08d355725a7d5ea3d89ff2f23a3e8747293da265a7",
+            "version": "1.2.0"
+        },
+        ".claude/agents/dev-mobile.md": {
+            "hash": "6ddb440f4332c4a23f06c6859c56bb7d86a14fa4e3433002e682b9a66fd11502",
+            "version": "1.2.0"
+        },
+        ".claude/agents/executor.md": {
+            "hash": "dd52d6ec78911b90e6bd03b43efacc8b818ba68bd69cb7e347cbc33f747f353b",
+            "version": "1.2.0"
+        },
+        ".claude/agents/product-owner.md": {
+            "hash": "2eb3d116b03f31402d3f7d40117f8e1d1c45980df200568d2c84ad1c08265939",
+            "version": "1.2.0"
+        },
+        ".claude/agents/qa.md": {
+            "hash": "7bd027d9fa6aac6db602f17efab2ee1f9501772588587ff51f9594061ca76682",
+            "version": "1.2.0"
+        },
+        ".claude/agents/reviewer.md": {
+            "hash": "449b50f27aa8bb2023bb153453c8a6d814c2dbec4755d4ab9c9ba88343e4af4f",
+            "version": "1.2.0"
+        },
+        ".claude/agents/sdd.md": {
+            "hash": "2fffee5bcedaf5c4b8d67686df2cd4d323138e33fb2c274b6aeca2f46454bb2e",
+            "version": "1.2.0"
+        },
+        ".claude/rules/accessibility-standard.md": {
+            "hash": "60f8fc697462702e67cc73c1a623a221c4fcb467fb5c5888ce743a5742ba4710",
+            "version": "1.2.0"
+        },
+        ".claude/rules/code-standard.md": {
+            "hash": "68dbbe15146d21e06f25115b0ac43919ecf626d1381bda0c3a7506d0433d197d",
+            "version": "1.2.0"
+        },
+        ".claude/rules/commit-standard.md": {
+            "hash": "e8c5dc1b45d12df909680300b2852b5c38d2a1530fe2f51bf0f9aff2285778b3",
+            "version": "1.2.0"
+        },
+        ".claude/rules/feedback-standard.md": {
+            "hash": "babe9c2346b706073145823e55a8a7f14b178afcd3e21f915222617006bcc35d",
+            "version": "1.2.0"
+        },
+        ".claude/rules/frontend-testing-standard.md": {
+            "hash": "bf4f5af9bc15a46aace8d5ec5991fb2b4d0bfa5ad9bab9d9ebcc132ca813e3c3",
+            "version": "1.2.0"
+        },
+        ".claude/rules/git-standard.md": {
+            "hash": "65474274d6d0f22e4fb3627a6c98bd6598c031bdcbae1ca776e494f7590d13ea",
+            "version": "1.2.0"
+        },
+        ".claude/rules/i18n-standard.md": {
+            "hash": "b51ef9664c5e0e090813e36d1599ae0e91ce492029cf607514d7e9ccd84108b1",
+            "version": "1.2.0"
+        },
+        ".claude/rules/issue-standard.md": {
+            "hash": "c8119fab0ce8262d327404a0ed79418205a9a839dac12e8fa57d51efabb3133e",
+            "version": "1.2.0"
+        },
+        ".claude/rules/pull-request-standard.md": {
+            "hash": "865577e8ef1481674eef1baaee9c8ca918f0eff40b5d105d4a1b750664ec7ae4",
+            "version": "1.2.0"
+        },
+        ".claude/rules/react-organization-standard.md": {
+            "hash": "d79463d7f6ba504e0467ec5d0d3c4bd6c28d4b9185beadb5e1900dd38cdb4277",
+            "version": "1.2.0"
+        },
+        ".claude/rules/react-standard.md": {
+            "hash": "3cbf13e96e42fa3ae318eb8b0f71e231c40d6767d223f689ae59d1117e3b795d",
+            "version": "1.2.0"
+        },
+        ".claude/rules/review-standard.md": {
+            "hash": "63d5d5771fef30e3c917f04d663370b63946241f0b7a2731673e11de79112f2f",
+            "version": "1.2.0"
+        },
+        ".claude/rules/security-standard.md": {
+            "hash": "7a90692bfc2fde993ab76802543447eaa819238e70e115fab004a715bef95ce7",
+            "version": "1.2.0"
+        },
+        ".claude/rules/style-standard.md": {
+            "hash": "da5f2c0264102aadf66555c2d2a6477074bf7ec4bfdc2ed033f517804faa8549",
+            "version": "1.2.0"
+        },
+        ".claude/rules/testing-standard.md": {
+            "hash": "3d262a50ff72bc470b917ce87d91eedd090393145ac9d657b0c88578399dc6f0",
+            "version": "1.2.0"
+        },
+        ".claude/rules/typescript-standard.md": {
+            "hash": "a4d3b0cb347d236a320409abbbdfa9d12d35378a0ef979e97e2b0008eb2f4e7d",
+            "version": "1.2.0"
+        },
+        ".claude/skills/accessibility-audit/SKILL.md": {
+            "hash": "d98fbdf91ba07de7f7ea10ed6a93209264dee7c43842cdb084d17a0a6d4c5943",
+            "version": "1.2.0"
+        },
+        ".claude/skills/bug-investigation/SKILL.md": {
+            "hash": "a23aa1716f9cdbf06a93a260599d7073c630c9ca1193f5cbf1ac39abbb7eac63",
+            "version": "1.2.0"
+        },
+        ".claude/skills/code-review/SKILL.md": {
+            "hash": "3b9f4d0b3f833328ceff57803d83df5416f1fcf1c4e7c204f1324e162b4f1fe7",
+            "version": "1.2.0"
+        },
+        ".claude/skills/commit-message/SKILL.md": {
+            "hash": "b30840e7fa8c1c5b095d5c2d9d66debad599f280ffe5543b0faf1c9b6e449316",
+            "version": "1.2.0"
+        },
+        ".claude/skills/create-pull-request/SKILL.md": {
+            "hash": "6ce900787a5c66ba61e44403403927d1fe0ec0d1a9e9c1ee40a53266687fd832",
+            "version": "1.2.0"
+        },
+        ".claude/skills/documentation/SKILL.md": {
+            "hash": "ebcf8a1cbf8111b3916d3708215e2d405d3058e703f5511e85e610cdc8e43bf2",
+            "version": "1.2.0"
+        },
+        ".claude/skills/exploratory-qa/SKILL.md": {
+            "hash": "851e1a55f73918832fd1f35a8314985a92c42d48d37a853098d24b7f503a1108",
+            "version": "1.2.0"
+        },
+        ".claude/skills/playwright-e2e/SKILL.md": {
+            "hash": "4da6e076e40419993165a9120ab99ffa55d8bb5b430dd8bf46a2455bc2c3c643",
+            "version": "1.2.0"
+        },
+        ".claude/skills/react-component/SKILL.md": {
+            "hash": "ddde0d829d9ac2bd4ebcbe33a785d6e4d9381f5b4d3d6af4311fdc656a2519b6",
+            "version": "1.2.0"
+        },
+        ".claude/skills/redux-slice/SKILL.md": {
+            "hash": "c24b45590e7b7ecf54bbc7482b4a9db02187c740fe690f840cdf68b59528b89e",
+            "version": "1.2.0"
+        },
+        ".claude/skills/rtk-query-endpoint/SKILL.md": {
+            "hash": "d5e9952eecfc47bcc70810fa502441348db52ff58ac172ae6d6f5ded9de1decc",
+            "version": "1.2.0"
+        },
+        ".claude/skills/tdd/SKILL.md": {
+            "hash": "13ef092707c6f2f38b94fdc107d3e202c2c0f48582e517ba585e1f23b03ba79c",
+            "version": "1.2.0"
+        },
+        ".claude/skills/team-setup/SKILL.md": {
+            "hash": "8c1c272aeb5ba672f90c9e84e2dd752aef4710622d941329f9cf7ff5d054ceaa",
+            "version": "1.2.0"
+        },
+        ".claude/skills/unit-component-testing/SKILL.md": {
+            "hash": "4d28339c11daccf741b818975e39e7ebed8f15e432243bd020a300d2a7b0e339",
+            "version": "1.2.0"
+        }
+    },
+    "settings": {
+        "applied": [
+            "$schema",
+            "effortLevel",
+            "env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY",
+            "hooks.PostToolUse.5abfde16b7",
+            "hooks.PreToolUse.ab57696d83"
+        ]
+    }
+}
