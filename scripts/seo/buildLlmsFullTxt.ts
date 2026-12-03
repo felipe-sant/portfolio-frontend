@@ -101,17 +101,14 @@ function buildResume(
     content: SeoLanguageContent,
     labels: LlmsLabels,
     origin: string,
-    base: string,
-    contactUrl: string
+    base: string
 ): string {
     const links = buildList([
         `${labels.resumeMarkdown}: ${buildSeoUrl(origin, base, `cv/cv-${language}.md`)}`,
         `${labels.resumePdf}: ${buildSeoUrl(origin, base, `cv/cv-${language}.pdf`)}`
     ])
 
-    const { email } = content.profile.contact
-    const trimmedResume = content.resume.trimEnd()
-    const resume = email === "" ? trimmedResume : trimmedResume.replaceAll(email, contactUrl)
+    const resume = content.resume.trimEnd()
 
     return [`## ${labels.resume}`, links, resume].join("\n\n")
 }
@@ -176,7 +173,7 @@ function buildLlmsFullTxt(
         buildProfile(languageContent, labels, contactUrl),
         buildStack(languageContent, labels),
         buildTimeline(languageContent, labels),
-        buildResume(language, languageContent, labels, origin, base, contactUrl),
+        buildResume(language, languageContent, labels, origin, base),
         ...languageContent.projects.map((project) => buildProject(project, languageContent, labels))
     ]
 

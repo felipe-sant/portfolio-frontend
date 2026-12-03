@@ -29,6 +29,22 @@ describe("renderFatecReadme", () => {
         expect(result).toContain("docs/readme/home-dark.png")
     })
 
+    it("informa a turma de ingresso em Jacareí e o início dos estudos em São José dos Campos", () => {
+        const result = renderFatecReadme(template, { tag: "v1.3.0", sha: "a1b2c3d" })
+
+        expect(result).toContain("**Turma:** 1º semestre de 2024, na Fatec Jacareí")
+        expect(result).toContain("em 2023, na Fatec São José dos Campos")
+    })
+
+    it("traz o link do pitch do 6º semestre com a miniatura do vídeo", () => {
+        const result = renderFatecReadme(template, { tag: "v1.3.0", sha: "a1b2c3d" })
+
+        expect(result).toContain("## Pitch do 6º semestre")
+        expect(result).toContain(
+            "[![Pitch do ProconChat Jacareí, ABP do 6º semestre](https://img.youtube.com/vi/VKNxAuCcAuQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=VKNxAuCcAuQ)"
+        )
+    })
+
     it("não deixa marcador sem trocar", () => {
         const result = renderFatecReadme(template, { tag: "v1.3.0", sha: "a1b2c3d" })
 

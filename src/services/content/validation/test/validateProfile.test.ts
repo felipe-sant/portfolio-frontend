@@ -52,17 +52,12 @@ describe("validateProfile", () => {
         expect(issues[0]).toContain("No máximo um item da stack do site pode ter isPrimary")
     })
 
-    it("reprova e-mail inválido ou longo demais", () => {
-        expect(
-            issuesAfter((profile) => {
-                profile.contact.email = "contato"
-            })[0]
-        ).toContain("E-mail inválido")
-        expect(
-            issuesAfter((profile) => {
-                profile.contact.email = `${"a".repeat(250)}@example.com`
-            })[0]
-        ).toContain("E-mail inválido")
+    it("reprova o campo e-mail no contato como campo desconhecido", () => {
+        const issues = issuesAfter((profile) => {
+            Object.assign(profile.contact, { email: "contato@example.com" })
+        })
+
+        expect(issues).toEqual(["content/pt-BR/profile.json#contact.email Campo desconhecido"])
     })
 
     it("reprova links que não são https absolutos", () => {

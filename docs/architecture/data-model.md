@@ -87,8 +87,8 @@ id de `related` e de certificado), enums (`kind`, `types`, `category`, `status`,
 `StackGroup.category`, `ProjectDocument.format`), a lista de documentos (`id`, `name`, `format`,
 `translated`, `contentLanguage`), datas (`date`, `start`, `end`, `updatedAt`), booleanos
 (`featured`, `availability.isAvailable`, `isPrimary`, `isProgrammingLanguage`), nomes de tecnologia
-(`StackItem.name`, `technologies`, `cardTechnologies`), URLs e e-mail (`demoUrl`, `repositoryUrl`,
-`links.github`, `links.linkedin`, `contact.email`), `location.countryCode` e as imagens (`src`,
+(`StackItem.name`, `technologies`, `cardTechnologies`), URLs (`demoUrl`, `repositoryUrl`,
+`links.github`, `links.linkedin`), `location.countryCode` e as imagens (`src`,
 `width`, `height`). A ordem das listas também é a mesma nos três idiomas.
 
 **Por idioma** (um valor em cada idioma, escrito em `pt-BR` e traduzido): `title`, `summary`,
@@ -233,10 +233,11 @@ arquivo próprio (D52). O status atual do Início não é campo do perfil: vem d
 
 ### `ContactChannels`
 
-| Campo          | Tipo           | Obrigatório | Por idioma | Regra                                                                                     | Fonte                    |
-| -------------- | -------------- | ----------- | ---------- | ----------------------------------------------------------------------------------------- | ------------------------ |
-| `email`        | `string`       | Sim         | Não        | E-mail válido, até 254 caracteres; usado no rodapé, em Contato, no `mailto:` e no JSON-LD | RF-CONTACT-04, RF-LAY-23 |
-| `responseTime` | `ResponseTime` | Não         | Em parte   | Bloco "Resposta" de Contato; ausente, o bloco some                                        | RF-CONTACT-06            |
+O e-mail pessoal do autor não faz parte do perfil: o campo `email` saiu a pedido da Fatec (#290, D75) e o canal principal de Contato é `links.linkedin`.
+
+| Campo          | Tipo           | Obrigatório | Por idioma | Regra                                              | Fonte         |
+| -------------- | -------------- | ----------- | ---------- | -------------------------------------------------- | ------------- |
+| `responseTime` | `ResponseTime` | Não         | Em parte   | Bloco "Resposta" de Contato; ausente, o bloco some | RF-CONTACT-06 |
 
 ### `ResponseTime`
 
@@ -247,10 +248,10 @@ arquivo próprio (D52). O status atual do Início não é campo do perfil: vem d
 
 ### `SocialLinks`
 
-| Campo      | Tipo     | Obrigatório | Por idioma | Regra                                                                     | Fonte               |
-| ---------- | -------- | ----------- | ---------- | ------------------------------------------------------------------------- | ------------------- |
-| `github`   | `string` | Não         | Não        | URL `https://github.com/...`; ausente, o ícone e o item de `sameAs` somem | RF-LAY-24, NF-IA-08 |
-| `linkedin` | `string` | Não         | Não        | URL `https://www.linkedin.com/in/...`; ausente, idem                      | RF-LAY-24, NF-IA-08 |
+| Campo      | Tipo     | Obrigatório | Por idioma | Regra                                                                     | Fonte                              |
+| ---------- | -------- | ----------- | ---------- | ------------------------------------------------------------------------- | ---------------------------------- |
+| `github`   | `string` | Não         | Não        | URL `https://github.com/...`; ausente, o ícone e o item de `sameAs` somem | RF-LAY-24, NF-IA-08                |
+| `linkedin` | `string` | Não         | Não        | URL `https://www.linkedin.com/in/...`; ausente, idem                      | RF-CONTACT-04, RF-LAY-24, NF-IA-08 |
 
 ### `StackGroup`
 
@@ -681,17 +682,17 @@ diz se o campo foi renomeado, mudou de forma, foi removido ou não foi adotado.
 
 ### Entidades que o handoff não tipa
 
-| Handoff                                                           | Código                                                                                     | Mudança                | Motivo                                        |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------- | --------------------------------------------- |
-| Perfil (texto fixo do HTML: cargo, apresentação, foto)            | `Profile` (`role`, `homeIntro`, `summary`, `photo?`)                                       | Novo                   | RF-HOME-05, RF-ABOUT-02, RF-ABOUT-04          |
-| Disponibilidade ("Disponível para projetos", fixo no HTML)        | `Profile.availability` (`Availability`)                                                    | Novo                   | D44                                           |
-| Stack do site                                                     | `Profile.stack` (`StackGroup[]`)                                                           | Novo                   | RF-HOME-13, RF-ABOUT-08                       |
-| Curso (dados de `CURSOS`, com a forma de `Formacao`)              | `TimelineItem` com `kind: "course"`                                                        | Novo                   | RF-ABOUT-13                                   |
-| Grupos (`GRUPOS`: experiências, formações, cursos)                | `Timeline.groups` (`TimelineGroup[]`)                                                      | Novo, montado pela API | D54                                           |
-| Certificado                                                       | `Certificate`                                                                              | Novo                   | D38                                           |
-| "Como eu trabalho"                                                | `Profile.workPrinciples`                                                                   | Novo                   | RF-ABOUT-12                                   |
-| Canais (e-mail, localização, "Fuso GMT-3", fixos no HTML) e redes | `Profile.contact` (`ContactChannels`, `ResponseTime`), `Profile.location`, `Profile.links` | Novo                   | D44, RF-CONTACT-04 a RF-CONTACT-07, RF-LAY-24 |
-| Mensagem de contato (campos do formulário)                        | `ContactMessage`                                                                           | Novo                   | `contact.md`, #44                             |
+| Handoff                                                    | Código                                                                                     | Mudança                | Motivo                                        |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------- | --------------------------------------------- |
+| Perfil (texto fixo do HTML: cargo, apresentação, foto)     | `Profile` (`role`, `homeIntro`, `summary`, `photo?`)                                       | Novo                   | RF-HOME-05, RF-ABOUT-02, RF-ABOUT-04          |
+| Disponibilidade ("Disponível para projetos", fixo no HTML) | `Profile.availability` (`Availability`)                                                    | Novo                   | D44                                           |
+| Stack do site                                              | `Profile.stack` (`StackGroup[]`)                                                           | Novo                   | RF-HOME-13, RF-ABOUT-08                       |
+| Curso (dados de `CURSOS`, com a forma de `Formacao`)       | `TimelineItem` com `kind: "course"`                                                        | Novo                   | RF-ABOUT-13                                   |
+| Grupos (`GRUPOS`: experiências, formações, cursos)         | `Timeline.groups` (`TimelineGroup[]`)                                                      | Novo, montado pela API | D54                                           |
+| Certificado                                                | `Certificate`                                                                              | Novo                   | D38                                           |
+| "Como eu trabalho"                                         | `Profile.workPrinciples`                                                                   | Novo                   | RF-ABOUT-12                                   |
+| Canais (localização, "Fuso GMT-3", fixos no HTML) e redes  | `Profile.contact` (`ContactChannels`, `ResponseTime`), `Profile.location`, `Profile.links` | Novo                   | D44, RF-CONTACT-04 a RF-CONTACT-07, RF-LAY-24 |
+| Mensagem de contato (campos do formulário)                 | `ContactMessage`                                                                           | Novo                   | `contact.md`, #44                             |
 
 ### Dados e estado das telas do handoff
 
@@ -727,7 +728,6 @@ levam sempre `lang` com o idioma ativo, omitido abaixo quando é o único parâm
 | ------------------------------------------------------------ | ---------------------------------------------------------------- | -------------------- |
 | Frase de disponibilidade do rodapé                           | `Profile.availability.label`, só com `isAvailable`               | `GET /profile`       |
 | Localização do rodapé                                        | Derivado de `Profile.location.city` e `region` (`city · region`) | `GET /profile`       |
-| E-mail, "Copiar e-mail" e ícone `mailto:`                    | `Profile.contact.email`                                          | `GET /profile`       |
 | GitHub e LinkedIn (rodapé padrão e de navegação)             | `Profile.links.github`, `Profile.links.linkedin`                 | `GET /profile`       |
 | `<title>` e descrição de `/projects/:id` e dos documentos    | `ProjectDetail.title`, `ProjectDetail.summary`                   | `GET /projects/{id}` |
 | "Currículo em PDF" do rodapé de Contato                      | Arquivo do CV por idioma (D52), fora do modelo                   | —                    |
@@ -842,12 +842,12 @@ aberto, de outro.
 | ----------------------------------------- | ------------------------------------------------------------------------------ | ------------------------ |
 | Selo de disponibilidade                   | `Profile.availability.isAvailable` e `label`                                   | `GET /profile`           |
 | `h1` e texto de abertura                  | Chaves `contact:heading`, `contact:lede.direct` ou `contact:lede.form`         | —                        |
-| E-mail, "Copiar e-mail", "Enviar e-mail"  | `Profile.contact.email`                                                        | `GET /profile`           |
+| Link "Enviar mensagem no LinkedIn"        | `Profile.links.linkedin`; ausente, o bloco some                                | `GET /profile`           |
 | Localização: linha e detalhe              | Derivado de `Profile.location.city` e `region`; `Profile.location.detail`      | `GET /profile`           |
 | Resposta: linha e detalhe                 | `Profile.contact.responseTime.label` e `detail`; ausente, o bloco some         | `GET /profile`           |
 | "Baixar CV"                               | Arquivo do CV por idioma (D52), fora do modelo                                 | —                        |
 | Envio do formulário (flag ligada)         | Corpo `ContactMessage`; na v1, mutation com `queryFn` simulada, sem requisição | `POST /contact-messages` |
-| JSON-LD: `email`, `sameAs`                | `Profile.contact.email`, `Profile.links`                                       | `GET /profile`           |
+| JSON-LD: `sameAs`                         | `Profile.links`                                                                | `GET /profile`           |
 | Textos fixos (rótulos, formulário, erros) | Chaves `contact:*` e `common:*`                                                | —                        |
 
 ## Validação do conteúdo
@@ -888,21 +888,21 @@ Quando o backend existir, ele aplica as mesmas regras na escrita.
   `responsibilities` vazio fora de `experience` e `disciplines` vazio em `experience`; `stage` só em
   `education` e `course`.
 - **Perfil:** `aboutParagraphs` com pelo menos um item; `summary` e `homeIntro` presentes; no máximo
-  um `isPrimary` na stack do site; `contact.email` válido; `links` `https:` absolutas;
+  um `isPrimary` na stack do site; `links` `https:` absolutas; `contact.email` não existe (o validador o recusa como campo desconhecido, #290);
   `location.countryCode` ISO 3166-1 alfa-2.
 
 ### O que cada camada garante (#162)
 
 Duas camadas validam o conteúdo, com papéis diferentes. Os schemas Zod
 (`src/services/content/schemas/`) cuidam só da **forma**: tipo de cada campo, obrigatoriedade, enum,
-`types` não vazio, `countryCode` em `^[A-Z]{2}$`, e-mail e datas em `AAAA-MM`. O teste de conteúdo
+`types` não vazio, `countryCode` em `^[A-Z]{2}$` e datas em `AAAA-MM`. O teste de conteúdo
 (`validation/`) cuida do que depende de mais de um arquivo ou do disco: tradução e paridade entre
 idiomas, ids únicos, referências, datas coerentes, imagens e documentos.
 
 | Garantia                                                                | Schemas (`readJson`) | `content:check` |
 | ----------------------------------------------------------------------- | :------------------: | :-------------: |
 | Tipo, obrigatoriedade e enum de cada campo                              |         sim          |       sim       |
-| `types` não vazio, `countryCode`, e-mail, `AAAA-MM`                     |         sim          |       sim       |
+| `types` não vazio, `countryCode`, `AAAA-MM`                             |         sim          |       sim       |
 | Chave desconhecida                                                      | ignorada e removida  |     reprova     |
 | Paridade e tradução entre `pt-BR`, `en` e `es`                          |         não          |       sim       |
 | Ids únicos, UUID v7, referências, datas coerentes, imagens e documentos |         não          |       sim       |

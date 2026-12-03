@@ -1,7 +1,6 @@
 # Luiz Felipe dos Santos
 
 São José dos Campos / Jacareí
-contact.felipesant@gmail.com
 github.com/felipe-sant
 linkedin.com/in/lfelipesant
 
@@ -33,6 +32,7 @@ Responsible for managing and controlling class absences, with periodic follow-up
 
 **Fatec – Faculdade de Tecnologia do Estado de São Paulo** (2023 – 2027) — In progress, 6th semester
 Technologist Degree in Multiplatform Software Development — expected completion in 2027
+Started in 2023 at Fatec São José dos Campos; class of the 1st semester of 2024 at Fatec Jacareí
 
 Solid knowledge of TypeScript and frameworks such as React, with experience in SQL and NoSQL databases, consuming and integrating internal and external APIs, object-oriented programming and good code organization practices (including automated testing). Development of academic projects and projects in partnership with companies using the Scrum agile methodology. In the 6th semester, I was the Scrum Master and main developer of ProconChat Jacareí, a WhatsApp chatbot built in partnership with PROCON Jacareí.
 

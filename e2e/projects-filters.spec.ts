@@ -19,6 +19,7 @@ const BATCH = 9
 const TOUCH_TARGET = 44
 const MODAL_MAX_WIDTH = 480
 const SCROLL_OFFSET = 200
+const EXTRA_FIXTURE_PROJECTS = 12
 
 type Language = (typeof LANGUAGES)[number]
 type Project = ReturnType<typeof readProjects>[number]
@@ -469,6 +470,7 @@ test.describe("ordenação no modal", () => {
         await openProjects(page, "pt-BR")
         const view = getProjectsView(page, "pt-BR")
         const clickWithMouse = async (target: Locator) => {
+            await target.scrollIntoViewIfNeeded()
             const box = await getBox(target)
             await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
         }
@@ -716,7 +718,7 @@ test.describe("opções do modal", () => {
 
         await expect(page).toHaveURL(/\/pt-BR\/projects$/)
         await expect(view.filtersButton).toHaveText(view.texts.filtersOpen)
-        await expect(view.status).toHaveText(view.texts.count(projects.length, projects.length))
+        await expect(view.status).toHaveText(view.texts.count(BATCH, projects.length))
         expect(problems).toEqual([])
     })
 
@@ -771,7 +773,7 @@ test.describe("opções do modal", () => {
         const view = getProjectsView(page, "pt-BR")
         const projects = loadProjects("pt-BR")
 
-        await expect(view.status).toHaveText(view.texts.count(projects.length, projects.length))
+        await expect(view.status).toHaveText(view.texts.count(BATCH, projects.length))
         await view.filtersButton.click()
 
         await expect(view.dialog).toBeVisible()
@@ -819,7 +821,11 @@ test.describe("lógica das tecnologias e dos anos", () => {
         test(`RF-PROJECTS-29, RF-PROJECTS-07: em ${language}, anos combinam por OU, tecnologias por E e os campos entre si por E`, async ({
             page
         }) => {
-            const projects = await serveProjectsFixture(page, language, 20)
+            const projects = await serveProjectsFixture(
+                page,
+                language,
+                readProjects(language).length + EXTRA_FIXTURE_PROJECTS
+            )
             await openProjectsFromHeader(page, language)
             const view = getProjectsView(page, language)
             await expect(view.status).toHaveText(view.texts.count(BATCH, projects.length))

@@ -133,7 +133,6 @@ function buildLanguage(lang: SupportedLanguage): LanguageContent {
                 { category: "backend", items: [{ name: "Node.js" }] }
             ],
             contact: {
-                email: "contato@example.com",
                 responseTime: {
                     label: `Em até 1 dia útil (${lang})`,
                     detail: `Fuso GMT-3 (${lang})`

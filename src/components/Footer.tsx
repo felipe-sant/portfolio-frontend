@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import ButtonLink from "@/components/ButtonLink"
-import CopyEmailButton from "@/components/CopyEmailButton"
 import Icon from "@/components/Icon"
 import ResumeLink from "@/components/ResumeLink"
 import LazyResumeModal from "@/components/LazyResumeModal"
@@ -87,14 +86,12 @@ function ContactBlock({ profile }: ProfileBlockProps) {
                 <div className={css.details}>
                     <p className={css.availability}>{profile.availability.label}</p>
                     <p>{location}</p>
-                    <p>{profile.contact.email}</p>
                 </div>
             )}
             <div className={css.actions}>
                 <ButtonLink to={localizedPath(ROUTES.contact)}>
                     {t("footer.contact.cta")}
                 </ButtonLink>
-                {profile && <CopyEmailButton email={profile.contact.email} />}
             </div>
             {profile && (
                 <div className={css.icons}>
@@ -104,13 +101,6 @@ function ContactBlock({ profile }: ProfileBlockProps) {
                     {profile.links.linkedin && (
                         <IconExternalLink network="linkedin" url={profile.links.linkedin} />
                     )}
-                    <a
-                        href={`mailto:${profile.contact.email}`}
-                        className={css.iconLink}
-                        aria-label={t("footer.social.emailName", { name: t("authorName") })}
-                    >
-                        <Icon name="mail" size={20} />
-                    </a>
                 </div>
             )}
         </div>

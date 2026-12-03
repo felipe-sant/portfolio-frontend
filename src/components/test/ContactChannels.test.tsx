@@ -23,8 +23,8 @@ const PROFILE = buildProfile({
         countryCode: "BR",
         detail: "Remoto ou híbrido na região"
     },
+    links: { linkedin: "https://www.linkedin.com/in/example" },
     contact: {
-        email: "contato@example.com",
         responseTime: { label: "Em até 1 dia útil", detail: "Fuso GMT-3" }
     }
 })
@@ -35,21 +35,31 @@ describe("ContactChannels", () => {
 
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
-        ).toEqual(["E-mail direto", "Localização", "Resposta"])
+        ).toEqual(["LinkedIn", "Localização", "Resposta"])
         expect(container.querySelector("aside")).toBeNull()
         expect(screen.queryByRole("complementary")).not.toBeInTheDocument()
         expect(screen.queryByRole("region")).not.toBeInTheDocument()
     })
 
-    it("mostra o e-mail inteiro, copiar e o link mailto sem target", () => {
-        render(<ContactChannels profile={PROFILE} />)
-        const mailLink = screen.getByRole("link", { name: "Enviar e-mail" })
+    it("mostra o LinkedIn como canal principal, em link externo seguro", () => {
+        const { container } = render(<ContactChannels profile={PROFILE} />)
+        const linkedin = screen.getByRole("link", {
+            name: "Enviar mensagem no LinkedIn (abre em nova aba)"
+        })
 
-        expect(screen.getByText("contato@example.com")).toBeInTheDocument()
-        expect(screen.getByRole("button", { name: "Copiar e-mail" })).toBeInTheDocument()
-        expect(screen.getByRole("status")).toBeEmptyDOMElement()
-        expect(mailLink).toHaveAttribute("href", "mailto:contato@example.com")
-        expect(mailLink).not.toHaveAttribute("target")
+        expect(linkedin).toHaveTextContent("Enviar mensagem no LinkedIn")
+        expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/example")
+        expect(linkedin).toHaveAttribute("target", "_blank")
+        expect(linkedin).toHaveAttribute("rel", "noopener noreferrer")
+        expect(container.querySelector("a[href^='mailto:']")).toBeNull()
+        expect(screen.queryByRole("button", { name: /Copiar/ })).not.toBeInTheDocument()
+    })
+
+    it("sem link do LinkedIn no perfil o bloco do canal some", () => {
+        render(<ContactChannels profile={buildProfile({ links: {} })} />)
+
+        expect(screen.queryByRole("heading", { name: "LinkedIn" })).not.toBeInTheDocument()
+        expect(screen.queryByRole("link", { name: /LinkedIn/ })).not.toBeInTheDocument()
     })
 
     it("mostra a localização com cidade, região e detalhe", () => {
@@ -67,7 +77,13 @@ describe("ContactChannels", () => {
     })
 
     it("sem responseTime o bloco Resposta some", () => {
-        render(<ContactChannels profile={buildProfile({ contact: { email: "a@b.co" } })} />)
+        render(
+            <ContactChannels
+                profile={buildProfile({
+                    links: { linkedin: "https://www.linkedin.com/in/example" }
+                })}
+            />
+        )
 
         expect(screen.queryByRole("heading", { name: "Resposta" })).not.toBeInTheDocument()
     })
@@ -76,7 +92,7 @@ describe("ContactChannels", () => {
         render(
             <ContactChannels
                 profile={buildProfile({
-                    contact: { email: "a@b.co", responseTime: { label: "Em até 1 dia útil" } }
+                    contact: { responseTime: { label: "Em até 1 dia útil" } }
                 })}
             />
         )
@@ -112,12 +128,12 @@ describe("ContactChannels", () => {
         )
     })
 
-    it("não tem agendamento, lista de redes nem vaga fixa", () => {
+    it("não tem agendamento, GitHub nem vaga fixa", () => {
         render(<ContactChannels profile={PROFILE} />)
 
         expect(screen.queryByText(/Agendar/)).not.toBeInTheDocument()
         expect(screen.queryByText(/Procurando vaga fixa/)).not.toBeInTheDocument()
-        expect(screen.queryByRole("link", { name: /GitHub|LinkedIn/ })).not.toBeInTheDocument()
+        expect(screen.queryByRole("link", { name: /GitHub/ })).not.toBeInTheDocument()
     })
 
     it("carregando: skeleton aria-hidden e Carregando em status oculto", () => {
@@ -125,8 +141,7 @@ describe("ContactChannels", () => {
 
         expect(screen.getByRole("status")).toHaveTextContent("Carregando...")
         expect(container.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThan(0)
-        expect(screen.queryByText("contato@example.com")).not.toBeInTheDocument()
-        expect(screen.queryByRole("button", { name: "Copiar e-mail" })).not.toBeInTheDocument()
+        expect(screen.queryByRole("link", { name: /LinkedIn/ })).not.toBeInTheDocument()
     })
 
     it("carregando: mostra os mesmos blocos e o botão do CV, na mesma ordem, do conteúdo carregado", () => {
@@ -147,11 +162,11 @@ describe("ContactChannels", () => {
         expect(resumeLink).toBeInTheDocument()
     })
 
-    it("carregando: o skeleton do e-mail reserva a linha do e-mail e uma ação por botão, aria-hidden", () => {
+    it("carregando: o skeleton do LinkedIn reserva só a ação, aria-hidden", () => {
         const { container } = render(<ContactChannels />)
-        const emailBlock = screen.getByRole("heading", { name: "E-mail direto" }).parentElement
+        const emailBlock = screen.getByRole("heading", { name: "LinkedIn" }).parentElement
 
-        expect(emailBlock?.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(5)
+        expect(emailBlock?.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(2)
         expect(container.querySelectorAll("a[href^='mailto:']")).toHaveLength(0)
     })
 
@@ -160,11 +175,17 @@ describe("ContactChannels", () => {
 
         expect(screen.getByRole("heading", { name: "Resposta" })).toBeInTheDocument()
 
-        rerender(<ContactChannels profile={buildProfile({ contact: { email: "a@b.co" } })} />)
+        rerender(
+            <ContactChannels
+                profile={buildProfile({
+                    links: { linkedin: "https://www.linkedin.com/in/example" }
+                })}
+            />
+        )
 
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
-        ).toEqual(["E-mail direto", "Localização"])
+        ).toEqual(["LinkedIn", "Localização"])
     })
 
     it.each(["en", "es"] as const)("aponta o CV para o PDF de %s", async (language) => {

@@ -15,7 +15,7 @@ function createBlankProfile(): Profile {
         aboutParagraphs: [""],
         workPrinciples: [""],
         stack: [{ category: "frontend", items: [{ name: "", isPrimary: false }] }],
-        contact: { email: "", responseTime: { label: "", detail: "" } },
+        contact: { responseTime: { label: "", detail: "" } },
         links: { github: "", linkedin: "" }
     }
 }

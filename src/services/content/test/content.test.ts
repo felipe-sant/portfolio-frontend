@@ -93,6 +93,25 @@ describe("conteúdo de public/", () => {
     })
 })
 
+const PROCONCHAT_ID = "01a210bc-22e7-7c28-81a6-6ff53112a53e"
+
+describe("ProconChat Jacareí no conteúdo", () => {
+    it.each(SUPPORTED_LANGUAGES)(
+        "o ProconChat de %s não tem link de demonstração e mantém o repositório",
+        async (lang) => {
+            const snapshot = await readContentSnapshot(PUBLIC_ROOT)
+            const proconChat = (snapshot.languages[lang].projects ?? []).find(
+                (project) => project.id === PROCONCHAT_ID
+            )
+
+            expect(proconChat?.demoUrl).toBeUndefined()
+            expect(proconChat?.repositoryUrl).toBe(
+                "https://github.com/Steel-Hard/ProconChat_Jacarei"
+            )
+        }
+    )
+})
+
 const INTERNSHIP_TERMS = /estagi|internship|\bintern\b|pasante|pasant[ií]a/i
 
 describe("cargo Júnior no conteúdo", () => {
@@ -118,6 +137,55 @@ describe("cargo Júnior no conteúdo", () => {
 
             expect(education?.organization).toBe("Fatec Jacareí")
             expect(education?.title).toMatch(/Multiplataforma|Multiplatform/)
+        }
+    )
+
+    it.each(SUPPORTED_LANGUAGES)(
+        "a formação em curso de %s explica o início em São José dos Campos e a turma de 2024 em Jacareí",
+        async (lang) => {
+            const snapshot = await readContentSnapshot(PUBLIC_ROOT)
+            const education = (snapshot.languages[lang].timeline ?? []).find(
+                (item) => item.kind === "education" && item.end === undefined
+            )
+            const details = (education?.details ?? []).join(" · ")
+
+            expect(education?.start).toBe("2023-02")
+            expect(details).toMatch(/2023.*Fatec São José dos Campos/)
+            expect(details).toMatch(/2024.*Fatec Jacareí|Fatec Jacareí.*2024/)
+            expect(details).toContain("2027")
+        }
+    )
+
+    it.each(SUPPORTED_LANGUAGES)(
+        "o currículo %s explica o início em São José dos Campos e a turma de 2024 em Jacareí",
+        async (lang) => {
+            const resume = await readFile(join(PUBLIC_ROOT, "cv", `cv-${lang}.md`), "utf-8")
+
+            expect(resume).toMatch(/2023.*Fatec São José dos Campos/)
+            expect(resume).toMatch(/2024.*Fatec Jacareí|Fatec Jacareí.*2024/)
+        }
+    )
+
+    it.each(SUPPORTED_LANGUAGES)(
+        "a formação em curso de %s lista as ABPs do 1º ao 6º semestre, em ordem, com repositório",
+        async (lang) => {
+            const snapshot = await readContentSnapshot(PUBLIC_ROOT)
+            const content = snapshot.languages[lang]
+            const education = (content.timeline ?? []).find(
+                (item) => item.kind === "education" && item.end === undefined
+            )
+            const linked = (education?.projectIds ?? []).map((id) =>
+                (content.projects ?? []).find((project) => project.id === id)
+            )
+            const semesters = linked.map((project) => Number(project?.summary.match(/\d/)?.[0]))
+
+            expect(new Set(semesters)).toEqual(new Set([1, 2, 3, 4, 5, 6]))
+            expect(semesters).toEqual(semesters.toSorted((first, second) => first - second))
+            linked.forEach((project) => {
+                expect(project?.summary).toContain("ABP")
+                expect(project?.category).toBe("academic")
+                expect(project?.repositoryUrl).toMatch(/^https:\/\/github\.com\//)
+            })
         }
     )
 

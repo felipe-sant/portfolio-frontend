@@ -23,8 +23,6 @@ const REQUIRED_KEYS = [
     "links"
 ]
 const MAX_HOME_INTRO_LENGTH = 300
-const MAX_EMAIL_LENGTH = 254
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const COUNTRY_CODE_PATTERN = /^[A-Z]{2}$/
 
 function countPrimary(stack: unknown): number {
@@ -54,12 +52,8 @@ function validateLocation(location: unknown, path: string, issues: ContentIssue[
 }
 
 function validateContact(contact: unknown, path: string, issues: ContentIssue[]): void {
-    if (!checkObjectKeys(contact, path, ["email"], ["responseTime"], issues)) {
+    if (!checkObjectKeys(contact, path, [], ["responseTime"], issues)) {
         return
-    }
-    const email = String(contact.email)
-    if ("email" in contact && (!EMAIL_PATTERN.test(email) || email.length > MAX_EMAIL_LENGTH)) {
-        issues.push({ path: `${path}.email`, message: `E-mail inválido: ${email}` })
     }
     if ("responseTime" in contact) {
         const responseTimePath = `${path}.responseTime`

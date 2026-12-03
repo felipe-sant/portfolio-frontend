@@ -1,6 +1,6 @@
 ## Contexto
 
-Projeto acadêmico para praticar manipulação de estado e formulários em React: converter unidades de comprimento, peso e temperatura entre si.
+Projeto pessoal para praticar manipulação de estado e formulários em React: converter unidades de comprimento, peso e temperatura entre si.
 
 ## Meu papel
 
