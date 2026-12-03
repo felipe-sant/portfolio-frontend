@@ -121,7 +121,7 @@ Com a issue dona (resumo no [roadmap](roadmap.md#issues-de-implementação)):
 | Foco visível global                                                                      | #31                 |
 | Link "Pular para o conteúdo", `main` único como alvo e foco no `h1` a cada troca de rota | #33                 |
 | Foco preso e devolvido no menu (PI1), na lightbox e no modal de trajetória               | #33, #61, #37       |
-| `aria-live` da busca e dos filtros, do "Copiar e-mail" e do formulário                   | #35; #60 e #38; #38 |
+| `aria-live` da busca e dos filtros e do formulário                                       | #35; #60 e #38; #38 |
 | Teste automático com `axe-core`                                                          | #50                 |
 | Teste ponta a ponta no navegador                                                         | #55                 |
 | Movimento da faixa de stack desligado pela engrenagem (D28, D68)                         | #34                 |
@@ -188,7 +188,6 @@ A região de anúncio existe no DOM desde a primeira renderização, vazia, para
 | "Carregar mais"                                | Projetos                  | O foco vai para o primeiro card novo; a região anuncia a nova contagem                                                                                                         |
 | Carregando conteúdo                            | Telas com skeleton        | Skeleton `aria-hidden`; texto "Carregando" visualmente oculto em `role="status"`                                                                                               |
 | Erro de carregamento                           | Início, Projetos, Projeto | `role="alert"` com a saída                                                                                                                                                     |
-| "Copiar e-mail" e "Copiar"                     | Rodapé, Contato           | `role="status"`: "E-mail copiado"                                                                                                                                              |
 | Erro no envio do formulário                    | Contato                   | Resumo em `role="alert"` com a contagem e foco no primeiro campo inválido (D25)                                                                                                |
 | Enviando                                       | Contato                   | Botão com `aria-busy` e campos desabilitados                                                                                                                                   |
 | Enviado                                        | Contato                   | O formulário dá lugar à confirmação, com foco no título dela e `role="status"`                                                                                                 |
@@ -291,7 +290,7 @@ Cada item tem um ID estável e a forma de verificação entre colchetes: `[teste
 - [ ] `A11Y-L08` — Botão de menu com `aria-expanded` e `aria-controls` [teste]
 - [ ] `A11Y-L09` — Menu aberto: foco preso, Esc fecha e devolve o foco ao botão, resto da página `inert` [teste] [e2e] [leitor]
 - [ ] `A11Y-L10` — Logo e ícones com `aria-hidden` [teste]
-- [ ] `A11Y-L11` — "Copiar e-mail" anuncia o resultado [teste]
+- [ ] ~~`A11Y-L11` — "Copiar e-mail" anuncia o resultado [teste]~~ (removido pelo #290)
 - [ ] `A11Y-L12` — O rodapé de Contato é um `nav` com nome próprio [teste]
 - [ ] `A11Y-L13` — O foco nunca fica embaixo do cabeçalho fixo [teclado] [e2e]
 
@@ -345,7 +344,7 @@ Cada item tem um ID estável e a forma de verificação entre colchetes: `[teste
 
 ### Contato
 
-- [ ] `A11Y-CT01` — Canais com nomes claros e "Copiar" anunciado [teste]
+- [ ] `A11Y-CT01` — Canais com nomes claros; o link do LinkedIn anuncia que abre em nova aba [teste]
 - [ ] `A11Y-CT02` — Com a flag ligada: rótulos, `autocomplete`, obrigatórios em texto e assunto em grupo de rádio [teste]
 - [ ] `A11Y-CT03` — Validação no envio, com resumo e foco no primeiro inválido (D25) [teste]
 - [ ] `A11Y-CT04` — Erro com `aria-invalid` e `aria-describedby`, em `--danger-ink` e com texto (D07) [teste]
