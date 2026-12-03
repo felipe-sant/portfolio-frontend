@@ -6,6 +6,7 @@ import type ProjectRecord from "@/types/project/ProjectRecord.types"
 
 const MNIST = "01a131df-93ee-72f3-8c7a-f67501e47a7a"
 const CLUSTERING = "01a1323d-b9bc-73c0-8bac-2e93e30ee193"
+const KICKER_IQ = "01a23cad-561e-7eff-9fdc-9938e2915fa0"
 
 async function readProjects(language: string): Promise<ProjectRecord[]> {
     const text = await readFile(
@@ -29,11 +30,20 @@ describe.each(SUPPORTED_LANGUAGES)("relacionados do conteúdo real em %s", (lang
         expect(Object.keys(clustering?.related[0] ?? {})).toEqual(["id"])
     })
 
-    it("deixa os outros seis projetos sem relacionados", async () => {
+    it("liga o Kicker IQ ao Player Profile Clustering, sem texto de motivo", async () => {
         const projects = await readProjects(language)
-        const others = projects.filter((project) => ![MNIST, CLUSTERING].includes(project.id))
+        const kickerIq = projects.find((project) => project.id === KICKER_IQ)
 
-        expect(others).toHaveLength(6)
-        expect(others.map((project) => project.related)).toEqual([[], [], [], [], [], []])
+        expect(kickerIq?.related).toEqual([{ id: CLUSTERING }])
+    })
+
+    it("deixa os outros onze projetos sem relacionados", async () => {
+        const projects = await readProjects(language)
+        const others = projects.filter(
+            (project) => ![MNIST, CLUSTERING, KICKER_IQ].includes(project.id)
+        )
+
+        expect(others).toHaveLength(11)
+        expect(others.every((project) => project.related.length === 0)).toBe(true)
     })
 })
