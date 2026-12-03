@@ -67,7 +67,11 @@
             "title": "Technologist Degree in Multiplatform Software Development",
             "organization": "Fatec Jacareí",
             "stage": "6th semester",
-            "details": ["Expected completion in 2027"],
+            "details": [
+                "Started in 2023 at Fatec São José dos Campos",
+                "Class of the 1st semester of 2024 at Fatec Jacareí",
+                "Expected completion in 2027"
+            ],
             "start": "2023-02",
             "summary": "Software development education focused on programming logic, OOP, web frameworks and good coding practices, including academic projects and projects in partnership with companies. In the 6th semester, I was the Scrum Master and main developer of ProconChat Jacareí, a WhatsApp chatbot built in partnership with PROCON Jacareí.",
             "responsibilities": [],
