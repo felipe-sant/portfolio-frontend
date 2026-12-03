@@ -54,14 +54,14 @@ describe("Footer padrão", () => {
         await screen.findByText("Disponível para projetos")
     })
 
-    it("mostra disponibilidade, localização, e-mail e copiar e-mail com o perfil", async () => {
+    it("mostra disponibilidade e localização com o perfil, sem e-mail nem copiar e-mail", async () => {
         stubProfiles()
         renderFooter()
 
         expect(await screen.findByText("Disponível para projetos")).toBeInTheDocument()
         expect(screen.getByText("São José dos Campos · SP")).toBeInTheDocument()
-        expect(screen.getByText("contato@example.com")).toBeInTheDocument()
-        expect(screen.getByRole("button", { name: "Copiar e-mail" })).toBeInTheDocument()
+        expect(screen.queryByText("contato@example.com")).not.toBeInTheDocument()
+        expect(screen.queryByRole("button", { name: "Copiar e-mail" })).not.toBeInTheDocument()
         expect(screen.getByText("Contato")).toBeInTheDocument()
     })
 
@@ -75,15 +75,14 @@ describe("Footer padrão", () => {
         const linkedin = screen.getByRole("link", {
             name: "LinkedIn de Luiz Felipe dos Santos (abre em nova aba)"
         })
-        const mail = screen.getByRole("link", { name: "Enviar e-mail para Luiz Felipe dos Santos" })
 
         expect(github).toHaveAttribute("href", LINKS.github)
         expect(github).toHaveAttribute("target", "_blank")
         expect(github).toHaveAttribute("rel", "noopener noreferrer")
         expect(linkedin).toHaveAttribute("href", LINKS.linkedin)
         expect(linkedin).toHaveAttribute("target", "_blank")
-        expect(mail).toHaveAttribute("href", "mailto:contato@example.com")
-        expect(mail).not.toHaveAttribute("target")
+        expect(screen.queryByRole("link", { name: /e-mail/i })).not.toBeInTheDocument()
+        expect(document.querySelector("a[href^='mailto:']")).toBeNull()
     })
 
     it("omite a rede sem URL no perfil", async () => {
@@ -144,14 +143,14 @@ describe("Footer padrão", () => {
 
         expect(await screen.findByText("Available for projects")).toBeInTheDocument()
         expect(screen.getByText("Contact")).toBeInTheDocument()
-        expect(screen.getByRole("button", { name: "Copy email" })).toBeInTheDocument()
+        expect(screen.queryByRole("button", { name: "Copy email" })).not.toBeInTheDocument()
         expect(screen.getByText(`v${getAppVersion()}`)).toBeInTheDocument()
 
         await act(() => setLanguage("es"))
 
         expect(await screen.findByText("Disponible para proyectos")).toBeInTheDocument()
         expect(screen.getByText("Contacto")).toBeInTheDocument()
-        expect(screen.getByRole("button", { name: "Copiar correo" })).toBeInTheDocument()
+        expect(screen.queryByRole("button", { name: "Copiar correo" })).not.toBeInTheDocument()
         expect(screen.getByText(`v${getAppVersion()}`)).toBeInTheDocument()
     })
 

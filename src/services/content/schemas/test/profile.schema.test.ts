@@ -21,13 +21,6 @@ describe("profileSchema", () => {
         expect(result.error?.issues[0]?.path).toEqual(["location", "countryCode"])
     })
 
-    it("rejeita e-mail inválido", () => {
-        const result = profileSchema.safeParse(buildProfile({ contact: { email: "sem-arroba" } }))
-
-        expect(result.success).toBe(false)
-        expect(result.error?.issues[0]?.path).toEqual(["contact", "email"])
-    })
-
     it("rejeita availability.isAvailable como texto", () => {
         const result = profileSchema.safeParse({
             ...buildProfile(),
@@ -74,7 +67,7 @@ describe("profileSchema", () => {
                 large: { src: "images/profile/photo-large.webp", width: 800, height: 800 },
                 small: { src: "images/profile/photo-small.webp", width: 400, height: 400 }
             },
-            contact: { email: "contato@example.com", responseTime: { label: "1 dia" } }
+            contact: { responseTime: { label: "1 dia" } }
         })
 
         expect(profileSchema.safeParse(profile).data).toEqual(profile)

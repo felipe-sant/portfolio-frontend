@@ -14,13 +14,11 @@ const ICON_NAMES = [
     "alert",
     "github",
     "linkedin",
-    "mail",
     "file",
     "zoomIn",
     "star",
     "motion",
     "settings",
-    "copy",
     "arrowRight",
     "arrowLeft",
     "filter"

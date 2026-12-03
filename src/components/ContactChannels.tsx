@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import CopyEmailButton from "@/components/CopyEmailButton"
 import Icon from "@/components/Icon"
 import ResumeLink from "@/components/ResumeLink"
 import LazyResumeModal from "@/components/LazyResumeModal"
@@ -43,69 +42,54 @@ function ChannelSkeleton() {
     )
 }
 
-interface ActionSkeletonProps {
-    icon: "copy" | "mail"
-    label: string
-}
-
-function ActionSkeleton({ icon, label }: ActionSkeletonProps) {
-    return (
-        <span
-            className={`${buttonCss.button} ${buttonCss.md} ${css.actionSkeleton}`}
-            aria-hidden="true"
-        >
-            <Icon name={icon} />
-            {label}
-            <Skeleton shape="fill" />
-        </span>
-    )
-}
-
-function EmailSkeleton() {
+function LinkedinSkeleton() {
     const { t } = useTranslation(["contact", "common"])
 
     return (
-        <>
-            <p className={`${css.email} ${css.emailSkeleton}`}>
-                <Skeleton width="medium" />
-            </p>
-            <div className={css.actions}>
-                <ActionSkeleton icon="copy" label={t("common:footer.copyEmail.idle")} />
-                <ActionSkeleton icon="mail" label={t("channels.email.send")} />
-            </div>
-        </>
+        <div className={css.actions}>
+            <span
+                className={`${buttonCss.button} ${buttonCss.md} ${css.actionSkeleton}`}
+                aria-hidden="true"
+            >
+                <Icon name="linkedin" />
+                {t("channels.linkedin.send")}
+                <Skeleton shape="fill" />
+            </span>
+        </div>
     )
 }
 
 function ContactChannels({ profile }: ContactChannelsProps) {
     const { t } = useTranslation(["contact", "common"])
     const responseTime = profile?.contact.responseTime
+    const linkedin = profile?.links.linkedin
     const resume = useResume()
 
     return (
         <div className={css.channels}>
-            <ChannelBlock heading={t("channels.email.heading")}>
-                {profile ? (
-                    <>
-                        <p className={css.email}>{profile.contact.email}</p>
+            {(!profile || linkedin) && (
+                <ChannelBlock heading={t("channels.linkedin.heading")}>
+                    {linkedin ? (
                         <div className={css.actions}>
-                            <CopyEmailButton email={profile.contact.email} />
                             <a
-                                href={`mailto:${profile.contact.email}`}
-                                className={`${buttonCss.button} ${buttonCss.primary} ${buttonCss.md} ${css.mailLink}`}
+                                href={linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={t("channels.linkedin.sendName")}
+                                className={`${buttonCss.button} ${buttonCss.primary} ${buttonCss.md} ${css.linkedinLink}`}
                             >
-                                <Icon name="mail" />
-                                {t("channels.email.send")}
+                                <Icon name="linkedin" />
+                                {t("channels.linkedin.send")}
                             </a>
                         </div>
-                    </>
-                ) : (
-                    <>
-                        <VisuallyHidden role={"status"}>{t("common:loading")}</VisuallyHidden>
-                        <EmailSkeleton />
-                    </>
-                )}
-            </ChannelBlock>
+                    ) : (
+                        <>
+                            <VisuallyHidden role={"status"}>{t("common:loading")}</VisuallyHidden>
+                            <LinkedinSkeleton />
+                        </>
+                    )}
+                </ChannelBlock>
+            )}
             <div className={css.pair}>
                 <ChannelBlock heading={t("channels.location.heading")}>
                     {profile ? (

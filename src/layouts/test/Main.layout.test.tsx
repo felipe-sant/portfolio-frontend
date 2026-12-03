@@ -54,7 +54,7 @@ afterEach(() => {
 describe("MainLayout", () => {
     it("não tem violações de acessibilidade", async () => {
         const { container } = await renderLayout()
-        await within(screen.getByRole("contentinfo")).findByText("contato@example.com")
+        await within(screen.getByRole("contentinfo")).findByText("Disponível para projetos")
 
         await expectNoAxeViolations(container)
     })
@@ -108,7 +108,7 @@ describe("MainLayout", () => {
     it.each(["/pt-BR", "/pt-BR/not-found"])("mostra o rodapé padrão em %s", async (entry) => {
         await renderLayout(entry)
 
-        expect(await screen.findByRole("button", { name: "Copiar e-mail" })).toBeInTheDocument()
+        expect(await screen.findByRole("link", { name: "Entrar em contato" })).toBeInTheDocument()
         expect(screen.queryByRole("navigation", { name: "Rodapé" })).not.toBeInTheDocument()
     })
 

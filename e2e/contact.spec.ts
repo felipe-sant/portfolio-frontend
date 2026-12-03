@@ -13,7 +13,6 @@ const LANGUAGES = ["pt-BR", "en", "es"] as const
 const DESKTOP_MIN_WIDTH = 640
 const TARGET_SIZE = 44
 const NARROW_VIEWPORT = { width: 320, height: 700 }
-const RESET_TIMEOUT = 8000
 const LAYOUT_TOLERANCE = 2
 const MAX_CLS = 0.1
 const MOBILE_VIEWPORT = { width: 412, height: 823 }
@@ -71,7 +70,7 @@ async function measureContactLayout(page: Page, language: Language) {
     const main = page.getByRole("main")
     const container = main.getByRole("heading", { level: 1 }).locator("xpath=../..")
     const channels = main
-        .getByRole("heading", { level: 2, name: texts.emailHeading })
+        .getByRole("heading", { level: 2, name: texts.linkedinHeading })
         .locator("xpath=../..")
     const [containerBox, channelsBox] = await Promise.all([
         container.boundingBox(),
@@ -131,7 +130,7 @@ test.describe("canais de contato", () => {
     for (const language of LANGUAGES) {
         const texts = UI_TEXTS[language].contact
 
-        test(`RF-CONTACT-02, RF-CONTACT-03, RF-CONTACT-04, RF-CONTACT-05, RF-CONTACT-06, RF-CONTACT-25: em ${language} os três blocos trazem o e-mail, a localização e a resposta do conteúdo do idioma`, async ({
+        test(`RF-CONTACT-02, RF-CONTACT-03, RF-CONTACT-04, RF-CONTACT-05, RF-CONTACT-06, RF-CONTACT-25: em ${language} os três blocos trazem o LinkedIn, a localização e a resposta do conteúdo do idioma`, async ({
             page
         }) => {
             const channels = readContactChannels(language)
@@ -141,13 +140,15 @@ test.describe("canais de contato", () => {
             await expect(page.getByRole("heading", { level: 1 })).toHaveText(texts.heading)
             await expect(main).toContainText(texts.ledeDirect)
             for (const heading of [
-                texts.emailHeading,
+                texts.linkedinHeading,
                 texts.locationHeading,
                 texts.responseHeading
             ]) {
                 await expect(main.getByRole("heading", { level: 2, name: heading })).toBeVisible()
             }
-            await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+            await expect(
+                main.getByRole("link", { name: UI_TEXTS[language].contact.sendLinkedin })
+            ).toBeVisible()
             await expect(main.getByText(channels.location, { exact: true })).toBeVisible()
             await expect(main.getByText(channels.locationDetail, { exact: true })).toBeVisible()
             await expect(main.getByText(channels.responseLabel, { exact: true })).toBeVisible()
@@ -155,16 +156,21 @@ test.describe("canais de contato", () => {
             await expect(main.getByText(channels.availabilityLabel, { exact: true })).toBeVisible()
         })
 
-        test(`RF-CONTACT-04: em ${language} Enviar e-mail é um mailto com o e-mail do conteúdo e sem nova aba`, async ({
+        test(`RF-CONTACT-04: em ${language} o link do LinkedIn abre em nova aba com o perfil do conteúdo e rel seguro, sem mailto`, async ({
             page
         }) => {
             const channels = readContactChannels(language)
             await openContact(page, language)
+            const main = page.getByRole("main")
 
-            const link = page.getByRole("main").getByRole("link", { name: texts.sendEmail })
+            const link = main.getByRole("link", { name: texts.sendLinkedin })
 
-            await expect(link).toHaveAttribute("href", `mailto:${channels.email}`)
-            await expect(link).not.toHaveAttribute("target", /.*/)
+            await expect(link).toHaveAttribute("href", channels.linkedin)
+            await expect(link).toHaveAttribute("target", "_blank")
+            await expect(link).toHaveAttribute("rel", /noopener/)
+            await expect(link).toHaveAttribute("rel", /noreferrer/)
+            await expect(main.locator("a[href^='mailto:']")).toHaveCount(0)
+            await expect(main.getByRole("button", { name: /copiar|copy/i })).toHaveCount(0)
         })
 
         test(`RF-CONTACT-27, NF-IA-10, RF-CONTACT-26: em ${language} a tela tem título, description, canônica, quatro hreflang e JSON-LD ContactPage do idioma`, async ({
@@ -187,47 +193,6 @@ test.describe("canais de contato", () => {
             expect(JSON.parse(jsonLd)["@type"]).toBe("ContactPage")
         })
     }
-
-    test("RF-CONTACT-04, A11Y-CT01: Copiar e-mail copia o e-mail do conteúdo e anuncia E-mail copiado no status", async ({
-        page,
-        context
-    }) => {
-        await context.grantPermissions(["clipboard-read", "clipboard-write"])
-        const texts = UI_TEXTS["pt-BR"].contact
-        const channels = readContactChannels("pt-BR")
-        await openContact(page)
-        await waitForHydration(page)
-        const main = page.getByRole("main")
-        const status = main.getByRole("status")
-        const copy = status.locator("xpath=..").getByRole("button")
-
-        await expect(status).toHaveText("")
-        await copy.click()
-
-        await expect(status).toHaveText(texts.emailCopied)
-        await expect(copy).toHaveText(texts.emailCopied)
-        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(channels.email)
-        await expect(main.getByRole("button", { name: texts.copyEmail })).toBeVisible({
-            timeout: RESET_TIMEOUT
-        })
-        await expect(status).toHaveText("")
-    })
-
-    test("RF-CONTACT-04, A11Y-CT01: com a cópia rejeitada o status anuncia Não foi possível copiar", async ({
-        page
-    }) => {
-        const texts = UI_TEXTS["pt-BR"].contact
-        await page.addInitScript(() => {
-            navigator.clipboard.writeText = () => Promise.reject(new Error("bloqueado"))
-        })
-        await openContact(page)
-        await waitForHydration(page)
-        const main = page.getByRole("main")
-
-        await main.getByRole("button", { name: texts.copyEmail }).click()
-
-        await expect(main.getByRole("status")).toHaveText(texts.copyFailed)
-    })
 
     test("RF-CONTACT-08: Baixar CV é um link para o PDF do idioma com o nome acessível de pré-visualização", async ({
         page
@@ -253,18 +218,15 @@ test.describe("canais de contato", () => {
 
         await expect(main.getByRole("link", { name: /agendar/i })).toHaveCount(0)
         await expect(main.getByText(/procurando vaga fixa/i)).toHaveCount(0)
-        await expect(main.getByRole("link", { name: /github|linkedin/i })).toHaveCount(0)
+        await expect(main.getByRole("link", { name: /github/i })).toHaveCount(0)
     })
 
-    test("RF-CONTACT-04: Enviar e-mail e Copiar e-mail têm alvo de pelo menos 44px", async ({
-        page
-    }) => {
+    test("RF-CONTACT-04: o link do LinkedIn tem alvo de pelo menos 44px", async ({ page }) => {
         const texts = UI_TEXTS["pt-BR"].contact
         await openContact(page)
         const main = page.getByRole("main")
 
-        await expectMinimumTarget(main.getByRole("button", { name: texts.copyEmail }))
-        await expectMinimumTarget(main.getByRole("link", { name: texts.sendEmail }))
+        await expectMinimumTarget(main.getByRole("link", { name: texts.sendLinkedin }))
         await expectMinimumTarget(main.getByRole("link", { name: texts.resumeName }))
     })
 
@@ -292,7 +254,7 @@ test.describe("canais de contato", () => {
         )
         expect(overflow).toBeLessThanOrEqual(0)
         await expect(
-            main.getByText(readContactChannels("pt-BR").email, { exact: true })
+            main.getByRole("link", { name: UI_TEXTS["pt-BR"].contact.sendLinkedin })
         ).toBeVisible()
     })
 
@@ -355,8 +317,8 @@ test.describe("ausência do formulário", () => {
             await openContact(page, language)
             await waitForHydration(page)
             await expect(
-                page.getByRole("main").getByRole("button", {
-                    name: UI_TEXTS[language].contact.copyEmail
+                page.getByRole("main").getByRole("link", {
+                    name: UI_TEXTS[language].contact.sendLinkedin
                 })
             ).toBeVisible()
 
@@ -408,9 +370,7 @@ test.describe("navegação e foco", () => {
                 ).toHaveAttribute("href", href)
             }
             await expect(footer.getByRole("link", { name: texts.contactCta })).toHaveCount(0)
-            await expect(footer.getByRole("button", { name: texts.contact.copyEmail })).toHaveCount(
-                0
-            )
+            await expect(footer.getByRole("button")).toHaveCount(0)
         })
     }
 
@@ -450,7 +410,7 @@ test.describe("navegação e foco", () => {
 })
 
 test.describe("carregando e erro dos canais", () => {
-    test("A11Y-G13, RF-CONTACT-01, RF-CONTACT-02: enquanto o perfil carrega há título, abertura e status Carregando sem selo nem e-mail e, ao chegar, os canais aparecem", async ({
+    test("A11Y-G13, RF-CONTACT-01, RF-CONTACT-02: enquanto o perfil carrega há título, abertura e status Carregando sem selo nem LinkedIn e, ao chegar, os canais aparecem", async ({
         page
     }) => {
         const texts = UI_TEXTS["pt-BR"]
@@ -463,12 +423,16 @@ test.describe("carregando e erro dos canais", () => {
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(texts.contact.heading)
         await expect(main).toContainText(texts.contact.ledeDirect)
         await expect(main.getByRole("status")).toContainText(texts.loading)
-        await expect(main.getByText(channels.email, { exact: true })).toHaveCount(0)
+        await expect(
+            main.getByRole("link", { name: UI_TEXTS["pt-BR"].contact.sendLinkedin })
+        ).toHaveCount(0)
         await expect(main.getByText(channels.availabilityLabel)).toHaveCount(0)
 
         release()
 
-        await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+        await expect(
+            main.getByRole("link", { name: UI_TEXTS["pt-BR"].contact.sendLinkedin })
+        ).toBeVisible()
         await expect(main.getByText(channels.availabilityLabel, { exact: true })).toBeVisible()
         await expect(main.getByText(texts.loading)).toHaveCount(0)
     })
@@ -478,7 +442,6 @@ test.describe("carregando e erro dos canais", () => {
             test(`NF-DE-02, NF-DE-16: em ${language} a ${viewport.width}px o bloco de canais mantém a altura e a largura quando o perfil chega`, async ({
                 page
             }) => {
-                const channels = readContactChannels(language)
                 const release = await holdContent(page, language, "profile")
                 await page.setViewportSize(viewport)
 
@@ -488,7 +451,9 @@ test.describe("carregando e erro dos canais", () => {
                 const before = await measureContactLayout(page, language)
 
                 release()
-                await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+                await expect(
+                    main.getByRole("link", { name: UI_TEXTS[language].contact.sendLinkedin })
+                ).toBeVisible()
                 const after = await measureContactLayout(page, language)
 
                 expect(Math.abs(after.channelsHeight - before.channelsHeight)).toBeLessThanOrEqual(
@@ -518,7 +483,9 @@ test.describe("carregando e erro dos canais", () => {
         const shiftBeforeProfile = await readLayoutShiftTotal(page)
 
         release()
-        await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+        await expect(
+            main.getByRole("link", { name: UI_TEXTS["pt-BR"].contact.sendLinkedin })
+        ).toBeVisible()
         await expect(main.getByText(channels.availabilityLabel, { exact: true })).toBeVisible()
         await page.evaluate(
             () =>
@@ -534,7 +501,6 @@ test.describe("carregando e erro dos canais", () => {
         test(`NF-DE-02: em ${language} o CLS de Contato em 393x851 fica abaixo de 0,1 quando as fontes chegam depois da primeira pintura`, async ({
             page
         }) => {
-            const channels = readContactChannels(language)
             const releaseFonts = await holdFonts(page)
             await page.setViewportSize(CLS_VIEWPORT)
             await trackLayoutShift(page)
@@ -543,7 +509,9 @@ test.describe("carregando e erro dos canais", () => {
             await page.getByRole("heading", { level: 1 }).waitFor()
             await waitForHydration(page)
             const main = page.getByRole("main")
-            await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+            await expect(
+                main.getByRole("link", { name: UI_TEXTS[language].contact.sendLinkedin })
+            ).toBeVisible()
             const shiftBeforeFonts = await readLayoutShiftTotal(page)
 
             releaseFonts()
@@ -563,7 +531,6 @@ test.describe("carregando e erro dos canais", () => {
         page
     }) => {
         const texts = UI_TEXTS["pt-BR"].contact
-        const channels = readContactChannels("pt-BR")
         await page.route("**/content/pt-BR/profile.json", (route) => route.abort())
 
         await openContactFromNotFound(page)
@@ -572,7 +539,9 @@ test.describe("carregando e erro dos canais", () => {
 
         await expect(alert).toBeVisible()
         await expect(alert.getByRole("button", { name: texts.retry })).toBeVisible()
-        await expect(main.getByText(channels.email, { exact: true })).toHaveCount(0)
+        await expect(
+            main.getByRole("link", { name: UI_TEXTS["pt-BR"].contact.sendLinkedin })
+        ).toHaveCount(0)
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(
             UI_TEXTS["pt-BR"].contact.heading
         )
@@ -581,7 +550,9 @@ test.describe("carregando e erro dos canais", () => {
 
         await alert.getByRole("button", { name: texts.retry }).click()
 
-        await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+        await expect(
+            main.getByRole("link", { name: UI_TEXTS["pt-BR"].contact.sendLinkedin })
+        ).toBeVisible()
         await expect(alert).toHaveCount(0)
         await expect(page.getByRole("heading", { level: 1 })).toBeFocused()
         expect(await page.evaluate(() => Reflect.get(window, "e2eMarker"))).toBe(true)
@@ -616,7 +587,7 @@ test.describe("sem JavaScript", () => {
     for (const language of LANGUAGES) {
         const texts = UI_TEXTS[language].contact
 
-        test(`NF-CO-03, NF-IA-01, RF-CONTACT-11, RF-CONTACT-04, RF-CONTACT-08: em ${language} o HTML traz título, canais, mailto e CV desabilitado e nenhum formulário`, async ({
+        test(`NF-CO-03, NF-IA-01, RF-CONTACT-11, RF-CONTACT-04, RF-CONTACT-08: em ${language} o HTML traz título, canais, link do LinkedIn e CV desabilitado e nenhum formulário`, async ({
             page
         }) => {
             const channels = readContactChannels(language)
@@ -633,13 +604,15 @@ test.describe("sem JavaScript", () => {
             const main = page.getByRole("main")
             await expect(main.getByRole("heading", { level: 1 })).toHaveText(texts.heading)
             await expect(main).toContainText(texts.ledeDirect)
-            await expect(main.getByText(channels.email, { exact: true })).toBeVisible()
+            await expect(
+                main.getByRole("link", { name: UI_TEXTS[language].contact.sendLinkedin })
+            ).toBeVisible()
             await expect(main.getByText(channels.location, { exact: true })).toBeVisible()
             await expect(main.getByText(channels.responseLabel, { exact: true })).toBeVisible()
             await expect(main.getByText(channels.availabilityLabel, { exact: true })).toBeVisible()
-            await expect(main.getByRole("link", { name: texts.sendEmail })).toHaveAttribute(
+            await expect(main.getByRole("link", { name: texts.sendLinkedin })).toHaveAttribute(
                 "href",
-                `mailto:${channels.email}`
+                channels.linkedin
             )
             await expect(main.getByRole("link", { name: texts.resumeName })).toHaveAttribute(
                 "href",

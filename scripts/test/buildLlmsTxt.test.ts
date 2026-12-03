@@ -151,9 +151,7 @@ describe("buildLlmsTxt", () => {
         listLinkedUrls().forEach((url) => expect(known.has(url)).toBe(true))
     })
 
-    it("não traz o e-mail de nenhum idioma", () => {
-        SUPPORTED_LANGUAGES.forEach((language) =>
-            expect(text).not.toContain(content[language].profile.contact.email)
-        )
+    it("não traz endereço de e-mail", () => {
+        expect(text).not.toMatch(/[A-Za-z0-9._+-]+@[A-Za-z0-9-]+\.[a-z]{2,}/)
     })
 })

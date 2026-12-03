@@ -8,7 +8,6 @@ import waitForHydration from "./support/waitForHydration"
 
 const LANGUAGES = ["pt-BR", "en", "es"] as const
 const AUTHOR = "Luiz Felipe dos Santos"
-const RESET_TIMEOUT = 8000
 
 async function openHome(page: Page, language: string = "pt-BR") {
     await page.goto(language)
@@ -24,15 +23,15 @@ test.describe("rodapé", () => {
     })
 
     for (const language of LANGUAGES) {
-        test(`RF-LAY-21: o e-mail e a disponibilidade de ${language} vêm do conteúdo do idioma`, async ({
+        test(`RF-LAY-21: a disponibilidade de ${language} vem do conteúdo do idioma e o rodapé não mostra e-mail`, async ({
             page
         }) => {
             const profile = readProfile(language)
             await openHome(page, language)
 
             const footer = page.getByRole("contentinfo")
-            await expect(footer).toContainText(profile.email)
             await expect(footer).toContainText(profile.availabilityLabel)
+            await expect(footer).not.toContainText(/[\w.+-]+@[\w-]+\.[a-z]{2,}/)
         })
 
         test(`RF-LAY-22, RF-LAY-15: o botão de contato em ${language} aponta para a tela de contato do idioma e leva até ela`, async ({
@@ -70,18 +69,12 @@ test.describe("rodapé", () => {
         }
     })
 
-    test("RF-LAY-24: o link de e-mail é um mailto com o e-mail do conteúdo e sem nova aba", async ({
-        page
-    }) => {
-        const profile = readProfile("pt-BR")
+    test("RF-LAY-24: o rodapé não tem link mailto nem botão de copiar e-mail", async ({ page }) => {
         await openHome(page)
+        const footer = page.getByRole("contentinfo")
 
-        const link = page
-            .getByRole("contentinfo")
-            .getByRole("link", { name: `Enviar e-mail para ${AUTHOR}` })
-
-        await expect(link).toHaveAttribute("href", `mailto:${profile.email}`)
-        await expect(link).not.toHaveAttribute("target", /.*/)
+        await expect(footer.locator("a[href^='mailto:']")).toHaveCount(0)
+        await expect(footer.getByRole("button")).toHaveCount(0)
     })
 
     test("RF-LAY-25: a barra inferior mostra o ano atual, o nome e a versão do package.json", async ({
@@ -92,57 +85,5 @@ test.describe("rodapé", () => {
         const footer = page.getByRole("contentinfo")
         await expect(footer).toContainText(`© ${new Date().getFullYear()} · ${AUTHOR}`)
         await expect(footer).toContainText(`v${readAppVersion()}`)
-    })
-})
-
-test.describe("copiar e-mail", () => {
-    test.beforeEach(async ({ context }) => {
-        await context.grantPermissions(["clipboard-read", "clipboard-write"])
-    })
-
-    test("RF-LAY-23, A11Y-L11: o status nasce vazio e depois de copiar anuncia E-mail copiado com o e-mail do conteúdo na área de transferência", async ({
-        page
-    }) => {
-        const profile = readProfile("pt-BR")
-        await openHome(page)
-        const footer = page.getByRole("contentinfo")
-        const status = footer.getByRole("status")
-        const copy = footer.getByRole("button")
-
-        await expect(status).toHaveText("")
-        await expect(copy).toHaveText("Copiar e-mail")
-
-        await copy.click()
-
-        await expect(status).toHaveText("E-mail copiado")
-        await expect(copy).toHaveText("E-mail copiado")
-        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(profile.email)
-    })
-
-    test("RF-LAY-23: o rótulo volta a Copiar e-mail sozinho", async ({ page }) => {
-        await openHome(page)
-        const footer = page.getByRole("contentinfo")
-        const copy = footer.getByRole("button")
-
-        await copy.click()
-        await expect(copy).toHaveText("E-mail copiado")
-
-        await expect(copy).toHaveText("Copiar e-mail", { timeout: RESET_TIMEOUT })
-        await expect(footer.getByRole("status")).toHaveText("")
-    })
-
-    test("RF-LAY-23, A11Y-L11: com a cópia rejeitada o status anuncia Não foi possível copiar", async ({
-        page
-    }) => {
-        await page.addInitScript(() => {
-            navigator.clipboard.writeText = () => Promise.reject(new Error("bloqueado"))
-        })
-        await openHome(page)
-        const footer = page.getByRole("contentinfo")
-
-        await footer.getByRole("button").click()
-
-        await expect(footer.getByRole("status")).toHaveText("Não foi possível copiar")
-        await expect(footer.getByRole("button")).toHaveText("Não foi possível copiar")
     })
 })
