@@ -1,5 +1,21 @@
 # portfolio-frontend
 
+## 1.5.0
+
+### Minor Changes
+
+- [#299](https://github.com/felipe-sant/portfolio-frontend/pull/299) [`5a72a00`](https://github.com/felipe-sant/portfolio-frontend/commit/5a72a0028c0492b3ca33b0e5920661be56a54536) Thanks [@felipe-sant](https://github.com/felipe-sant)! - Mostra as ABPs do curso, do 1º ao 6º semestre, com a contribuição, as tecnologias e o repositório de cada uma, e as lista em ordem na formação.
+
+### Patch Changes
+
+- [#294](https://github.com/felipe-sant/portfolio-frontend/pull/294) [`471322e`](https://github.com/felipe-sant/portfolio-frontend/commit/471322e970e4ea4564351be2480fc74ba0ce3226) Thanks [@felipe-sant](https://github.com/felipe-sant)! - Informa a turma de ingresso e o link do pitch do 6º semestre no README publicado no repositório da Fatec.
+
+- [#295](https://github.com/felipe-sant/portfolio-frontend/pull/295) [`d97b9b2`](https://github.com/felipe-sant/portfolio-frontend/commit/d97b9b2f305f1c27ba9fc20218aeeb2c77eb1960) Thanks [@felipe-sant](https://github.com/felipe-sant)! - Explica na formação e no currículo o início do curso em 2023 na Fatec São José dos Campos e a turma do 1º semestre de 2024 na Fatec Jacareí.
+
+- [#296](https://github.com/felipe-sant/portfolio-frontend/pull/296) [`2eeffd0`](https://github.com/felipe-sant/portfolio-frontend/commit/2eeffd08d3e50434bbb7f1e01631fa04363aeab3) Thanks [@felipe-sant](https://github.com/felipe-sant)! - Remove o e-mail pessoal do portfólio: a tela Contato passa a levar ao LinkedIn, o rodapé deixa de mostrar o e-mail, e os dados estruturados, os arquivos para IA e os currículos em PDF e Markdown não trazem mais o endereço.
+
+- [#298](https://github.com/felipe-sant/portfolio-frontend/pull/298) [`2c22a87`](https://github.com/felipe-sant/portfolio-frontend/commit/2c22a872e7fc6df89e7ddecda0e8d6b07863d803) Thanks [@felipe-sant](https://github.com/felipe-sant)! - Remove o link da demonstração do ProconChat Jacareí, que vai sair do ar.
+
 ## 1.4.1
 
 ### Patch Changes
