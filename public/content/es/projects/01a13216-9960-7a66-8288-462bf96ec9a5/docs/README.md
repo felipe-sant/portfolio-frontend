@@ -1,6 +1,6 @@
 ## Contexto
 
-Proyecto académico para practicar operaciones CRUD completas (crear, listar, editar, eliminar) con una base de datos NoSQL, construyendo tanto el frontend como la API.
+Proyecto personal para practicar operaciones CRUD completas (crear, listar, editar, eliminar) con una base de datos NoSQL, construyendo tanto el frontend como la API.
 
 ## Mi rol
 
