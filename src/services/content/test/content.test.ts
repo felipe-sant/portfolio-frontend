@@ -93,6 +93,25 @@ describe("conteúdo de public/", () => {
     })
 })
 
+const PROCONCHAT_ID = "01a210bc-22e7-7c28-81a6-6ff53112a53e"
+
+describe("ProconChat Jacareí no conteúdo", () => {
+    it.each(SUPPORTED_LANGUAGES)(
+        "o ProconChat de %s não tem link de demonstração e mantém o repositório",
+        async (lang) => {
+            const snapshot = await readContentSnapshot(PUBLIC_ROOT)
+            const proconChat = (snapshot.languages[lang].projects ?? []).find(
+                (project) => project.id === PROCONCHAT_ID
+            )
+
+            expect(proconChat?.demoUrl).toBeUndefined()
+            expect(proconChat?.repositoryUrl).toBe(
+                "https://github.com/Steel-Hard/ProconChat_Jacarei"
+            )
+        }
+    )
+})
+
 const INTERNSHIP_TERMS = /estagi|internship|\bintern\b|pasante|pasant[ií]a/i
 
 describe("cargo Júnior no conteúdo", () => {
