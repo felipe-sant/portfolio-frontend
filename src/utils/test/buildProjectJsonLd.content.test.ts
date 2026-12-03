@@ -7,11 +7,11 @@ import buildPersonId from "@/utils/buildPersonId"
 import buildProjectJsonLd from "@/utils/buildProjectJsonLd"
 
 const LANGUAGES: SupportedLanguage[] = ["pt-BR", "en", "es"]
-const PROJECTS_PER_LANGUAGE = 8
+const PROJECTS_PER_LANGUAGE = 14
 
 describe("buildProjectJsonLd sobre os dados reais", () => {
     describe.each(LANGUAGES)("em %s", (language) => {
-        it("são oito projetos", async () => {
+        it("são catorze projetos", async () => {
             const snapshot = await readContentSnapshot()
 
             expect(projectsOf(snapshot, language)).toHaveLength(PROJECTS_PER_LANGUAGE)

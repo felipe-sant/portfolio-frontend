@@ -1,6 +1,6 @@
 ## Context
 
-Academic project to practice state and form handling in React: converting length, weight and temperature units between each other.
+Personal project to practice state and form handling in React: converting length, weight and temperature units between each other.
 
 ## My role
 

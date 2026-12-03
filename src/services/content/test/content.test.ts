@@ -122,6 +122,29 @@ describe("cargo Júnior no conteúdo", () => {
     )
 
     it.each(SUPPORTED_LANGUAGES)(
+        "a formação em curso de %s lista as ABPs do 1º ao 6º semestre, em ordem, com repositório",
+        async (lang) => {
+            const snapshot = await readContentSnapshot(PUBLIC_ROOT)
+            const content = snapshot.languages[lang]
+            const education = (content.timeline ?? []).find(
+                (item) => item.kind === "education" && item.end === undefined
+            )
+            const linked = (education?.projectIds ?? []).map((id) =>
+                (content.projects ?? []).find((project) => project.id === id)
+            )
+            const semesters = linked.map((project) => Number(project?.summary.match(/\d/)?.[0]))
+
+            expect(new Set(semesters)).toEqual(new Set([1, 2, 3, 4, 5, 6]))
+            expect(semesters).toEqual(semesters.toSorted((first, second) => first - second))
+            linked.forEach((project) => {
+                expect(project?.summary).toContain("ABP")
+                expect(project?.category).toBe("academic")
+                expect(project?.repositoryUrl).toMatch(/^https:\/\/github\.com\//)
+            })
+        }
+    )
+
+    it.each(SUPPORTED_LANGUAGES)(
         "o currículo %s não fala de estágio e declara o cargo",
         async (lang) => {
             const resume = await readFile(join(PUBLIC_ROOT, "cv", `cv-${lang}.md`), "utf-8")

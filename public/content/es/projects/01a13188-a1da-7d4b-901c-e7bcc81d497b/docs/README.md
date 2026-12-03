@@ -1,6 +1,6 @@
 ## Contexto
 
-Proyecto académico para practicar cálculo geográfico e integración entre frontend y backend: simular una ruta de vuelo real entre dos puntos aleatorios de Brasil, teniendo en cuenta la curvatura de la Tierra en lugar de una línea recta en un plano cartesiano.
+Proyecto personal para practicar cálculo geográfico e integración entre frontend y backend: simular una ruta de vuelo real entre dos puntos aleatorios de Brasil, teniendo en cuenta la curvatura de la Tierra en lugar de una línea recta en un plano cartesiano.
 
 ## Mi rol
 

@@ -1,6 +1,6 @@
 ## Contexto
 
-Proyecto académico para practicar el manejo de estado y formularios en React: convertir entre sí unidades de longitud, peso y temperatura.
+Proyecto personal para practicar el manejo de estado y formularios en React: convertir entre sí unidades de longitud, peso y temperatura.
 
 ## Mi rol
 
