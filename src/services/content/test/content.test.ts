@@ -122,6 +122,32 @@ describe("cargo Júnior no conteúdo", () => {
     )
 
     it.each(SUPPORTED_LANGUAGES)(
+        "a formação em curso de %s explica o início em São José dos Campos e a turma de 2024 em Jacareí",
+        async (lang) => {
+            const snapshot = await readContentSnapshot(PUBLIC_ROOT)
+            const education = (snapshot.languages[lang].timeline ?? []).find(
+                (item) => item.kind === "education" && item.end === undefined
+            )
+            const details = (education?.details ?? []).join(" · ")
+
+            expect(education?.start).toBe("2023-02")
+            expect(details).toMatch(/2023.*Fatec São José dos Campos/)
+            expect(details).toMatch(/2024.*Fatec Jacareí|Fatec Jacareí.*2024/)
+            expect(details).toContain("2027")
+        }
+    )
+
+    it.each(SUPPORTED_LANGUAGES)(
+        "o currículo %s explica o início em São José dos Campos e a turma de 2024 em Jacareí",
+        async (lang) => {
+            const resume = await readFile(join(PUBLIC_ROOT, "cv", `cv-${lang}.md`), "utf-8")
+
+            expect(resume).toMatch(/2023.*Fatec São José dos Campos/)
+            expect(resume).toMatch(/2024.*Fatec Jacareí|Fatec Jacareí.*2024/)
+        }
+    )
+
+    it.each(SUPPORTED_LANGUAGES)(
         "o currículo %s não fala de estágio e declara o cargo",
         async (lang) => {
             const resume = await readFile(join(PUBLIC_ROOT, "cv", `cv-${lang}.md`), "utf-8")

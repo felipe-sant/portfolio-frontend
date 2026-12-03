@@ -67,7 +67,11 @@
             "title": "Tecnólogo en Desarrollo de Software Multiplataforma",
             "organization": "Fatec Jacareí",
             "stage": "6.º semestre",
-            "details": ["Finalización prevista en 2027"],
+            "details": [
+                "Inicio en 2023 en la Fatec São José dos Campos",
+                "Grupo del 1.er semestre de 2024 en la Fatec Jacareí",
+                "Finalización prevista en 2027"
+            ],
             "start": "2023-02",
             "summary": "Formación en desarrollo de software con foco en lógica de programación, POO, frameworks web y buenas prácticas de código, incluyendo proyectos académicos y en alianza con empresas. En el 6.º semestre, fui Scrum Master y desarrollador principal de ProconChat Jacareí, un chatbot de WhatsApp hecho en alianza con el PROCON de Jacareí.",
             "responsibilities": [],
