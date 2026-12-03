@@ -2,7 +2,7 @@ import isRecord from "./isRecord"
 import readContent from "./readContent"
 
 type ContactChannels = {
-    email: string
+    linkedin: string
     location: string
     locationDetail: string
     responseLabel: string
@@ -40,10 +40,11 @@ function readContactChannels(language: string): ContactChannels {
     const contact = readRecord(content, "contact")
     const responseTime = readRecord(contact, "responseTime")
     const location = readRecord(content, "location")
+    const links = readRecord(content, "links")
     const availability = readRecord(content, "availability")
 
     return {
-        email: readText(contact, "email"),
+        linkedin: readText(links, "linkedin"),
         location: `${readText(location, "city")} · ${readText(location, "region")}`,
         locationDetail: readText(location, "detail"),
         responseLabel: readText(responseTime, "label"),

@@ -265,7 +265,7 @@ describe("ContactForm", () => {
         const banner = await screen.findByRole("alert")
 
         expect(banner).toHaveTextContent(
-            "Não consegui enviar sua mensagem. Tente de novo ou escreva para o e-mail desta página."
+            "Não consegui enviar sua mensagem. Tente de novo ou me chame no LinkedIn."
         )
         expect(screen.getByLabelText(/^Nome/)).toHaveValue("Ana")
         expect(screen.getByLabelText(/^Nome/)).toBeEnabled()

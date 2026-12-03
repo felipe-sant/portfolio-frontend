@@ -22,14 +22,6 @@
     text-transform: uppercase;
 }
 
-.email {
-    margin: 0;
-    color: var(--text-strong);
-    font-family: var(--font-mono);
-    font-size: var(--text-body-md);
-    overflow-wrap: anywhere;
-}
-
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -37,13 +29,13 @@
     margin-top: var(--space-2);
 }
 
-.mailLink {
+.linkedinLink {
     min-width: var(--hit-min);
     min-height: var(--hit-min);
     text-decoration: none;
 }
 
-.mailLink:hover {
+.linkedinLink:hover {
     text-decoration: none;
 }
 
@@ -65,16 +57,6 @@
     margin: 0;
     color: var(--text-weak);
     font-size: var(--text-body-sm);
-}
-
-.emailSkeleton {
-    min-height: 1lh;
-}
-
-@media (max-width: 20.625rem) {
-    .emailSkeleton {
-        min-height: 2lh;
-    }
 }
 
 .actionSkeleton {

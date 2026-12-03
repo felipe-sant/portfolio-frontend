@@ -31,7 +31,6 @@ function buildContactJsonLd(
             "@type": "Person",
             "@id": buildPersonId(),
             name: labels.name,
-            email: profile?.contact.email,
             sameAs: sameAs.length > 0 ? sameAs : undefined
         }
     }

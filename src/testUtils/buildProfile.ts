@@ -11,7 +11,7 @@ function buildProfile(overrides: Partial<Profile> = {}): Profile {
         aboutParagraphs: ["Comecei a programar no curso técnico."],
         workPrinciples: ["Escrevo o teste junto com o código"],
         stack: [{ category: "frontend", items: [{ name: "TypeScript", isPrimary: true }] }],
-        contact: { email: "contato@example.com" },
+        contact: {},
         links: { github: "https://github.com/example" },
         ...overrides
     }

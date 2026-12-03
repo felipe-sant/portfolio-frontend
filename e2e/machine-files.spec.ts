@@ -234,9 +234,7 @@ test.describe("arquivos para buscadores e IA", () => {
                 expect(body).toContain(`${ORIGIN}${FATEC_BASE_PATH}cv/cv-${language}.${extension}`)
             }
             const resume = await (await request.get(`cv/cv-${language}.md`)).text()
-            expect(body).toContain(
-                resume.trim().replaceAll(readProfile(language).email, contactUrl(language))
-            )
+            expect(body).toContain(resume.trim())
             for (const project of readRawProjects(language)) {
                 expect(body).toContain(String(project.title))
                 expect(body).toContain(String(project.summary))
@@ -252,13 +250,9 @@ test.describe("arquivos para buscadores e IA", () => {
     test("NF-IA-06: nenhum llms*.txt traz o e-mail, e cada llms-full liga a Contato do idioma", async ({
         request
     }) => {
-        const emails = LANGUAGES.map((language) => readProfile(language).email)
         for (const file of ["llms.txt", ...FULL_FILES]) {
             const body = await (await request.get(file)).text()
             expect(body, file).not.toMatch(EMAIL_PATTERN)
-            for (const email of emails) {
-                expect(body, file).not.toContain(email)
-            }
         }
         for (const language of LANGUAGES) {
             const body = await (await request.get(FULL_FILE_BY_LANGUAGE[language])).text()

@@ -1,7 +1,6 @@
 # Luiz Felipe dos Santos
 
 São José dos Campos / Jacareí
-contact.felipesant@gmail.com
 github.com/felipe-sant
 linkedin.com/in/lfelipesant
 

@@ -125,7 +125,6 @@
         }
     ],
     "contact": {
-        "email": "contact.felipesant@gmail.com",
         "responseTime": {
             "label": "Within 3 days",
             "detail": "UTC-3 time zone"
