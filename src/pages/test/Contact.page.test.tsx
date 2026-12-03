@@ -24,6 +24,7 @@ vi.mock("@/utils/contactFormEnabled", () => ({
 }))
 
 const SITE_URL = "http://localhost:5173"
+const LINKEDIN_LINK_NAME = "Enviar mensagem no LinkedIn (abre em nova aba)"
 
 const PROFILE = buildProfile({
     location: {
@@ -32,8 +33,8 @@ const PROFILE = buildProfile({
         countryCode: "BR",
         detail: "Remoto ou híbrido"
     },
+    links: { linkedin: "https://www.linkedin.com/in/example" },
     contact: {
-        email: "contato@example.com",
         responseTime: { label: "Em até 1 dia útil", detail: "Fuso GMT-3" }
     }
 })
@@ -75,10 +76,10 @@ describe("ContactPage", () => {
         expect(screen.getByRole("heading", { level: 1, name: "Contato" })).toBeInTheDocument()
         expect(
             screen.getByText(
-                "Projeto, freelance ou vaga: escreva para o meu e-mail contando o contexto e o prazo."
+                "Projeto, freelance ou vaga: me chame no LinkedIn contando o contexto e o prazo."
             )
         ).toBeInTheDocument()
-        expect(await screen.findByText("contato@example.com")).toBeInTheDocument()
+        expect(await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })).toBeInTheDocument()
         expect(container.querySelector("form")).toBeNull()
         expect(screen.queryByRole("textbox")).not.toBeInTheDocument()
         expect(screen.queryByText("Sem newsletter e sem cadastro.")).not.toBeInTheDocument()
@@ -86,7 +87,7 @@ describe("ContactPage", () => {
 
     it("Baixar CV é link do PDF e o clique abre o modal de pré-visualização", async () => {
         renderPage()
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
         const resume = screen.getByRole("link", {
             name: "Baixar CV (PDF), abre a pré-visualização"
         })
@@ -107,7 +108,7 @@ describe("ContactPage", () => {
             expect(element).toBeInTheDocument()
             return element as HTMLFormElement
         })
-        const email = await screen.findByText("contato@example.com")
+        const email = await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
 
         expect(screen.getByText("Conte o escopo, o prazo e o que já existe.")).toBeInTheDocument()
         expect(form.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -124,7 +125,7 @@ describe("ContactPage", () => {
             buildProfile({ ...PROFILE, availability: { isAvailable: false, label: "Fechado" } })
         )
         renderPage()
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
 
         expect(screen.queryByText("Fechado")).not.toBeInTheDocument()
     })
@@ -140,7 +141,7 @@ describe("ContactPage", () => {
             screen.getAllByRole("status").some((status) => status.textContent === "Carregando...")
         ).toBe(true)
         await waitFor(() => expect(container.querySelector("form")).toBeInTheDocument())
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
     })
 
     it("erro do perfil mostra o alerta e Tentar novamente refaz a consulta", async () => {
@@ -156,7 +157,7 @@ describe("ContactPage", () => {
         allow()
         await userEvent.click(screen.getByRole("button", { name: "Tentar novamente" }))
 
-        expect(await screen.findByText("contato@example.com")).toBeInTheDocument()
+        expect(await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })).toBeInTheDocument()
         expect(screen.queryByText("Não foi possível carregar os canais de contato.")).toBeNull()
     })
 
@@ -206,7 +207,7 @@ describe("ContactPage", () => {
 
         expect(document.title).toBe("Contato · Luiz Felipe dos Santos")
         expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
-            "Como falar com Luiz Felipe dos Santos: e-mail e currículo."
+            "Como falar com Luiz Felipe dos Santos: LinkedIn e currículo."
         )
         expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
             `${SITE_URL}/pt-BR/contact`
@@ -225,13 +226,14 @@ describe("ContactPage", () => {
             document.head.querySelector('meta[property="og:image:alt"]')?.getAttribute("content")
         ).toBe("Gato ao lado do nome Luiz Felipe dos Santos e do título Contato")
         expect(readJsonLd()["@type"]).toBe("ContactPage")
-        await screen.findByText("contato@example.com")
-        await waitFor(() => expect(readJsonLd().mainEntity.email).toBe("contato@example.com"))
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
+        expect(readJsonLd().mainEntity.email).toBeUndefined()
+        expect(JSON.stringify(readJsonLd())).not.toContain("@example.com")
     })
 
     it("tem um h1 e nenhum main próprio", async () => {
         const { container } = renderPage()
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
 
         expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1)
         expect(container.querySelector("main")).toBeNull()
@@ -256,7 +258,7 @@ describe("ContactPage", () => {
 
     it("atualiza o texto ao trocar o idioma com a página aberta", async () => {
         renderPage()
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
 
         await act(() => setLanguage("en"))
 
@@ -266,14 +268,14 @@ describe("ContactPage", () => {
 
     it("não tem violações de acessibilidade com a flag desligada e ligada", async () => {
         const { container, unmount } = renderPage()
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
 
         await expectNoAxeViolations(container)
         unmount()
 
         flag.enabled = true
         const view = renderPage()
-        await screen.findByText("contato@example.com")
+        await screen.findByRole("link", { name: LINKEDIN_LINK_NAME })
         await waitFor(() => expect(view.container.querySelector("form")).toBeInTheDocument())
 
         await expectNoAxeViolations(view.container)

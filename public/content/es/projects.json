@@ -6,7 +6,7 @@
             "summary": "Simulador de ruta de vuelo entre dos puntos de Brasil, con la trayectoria real según la curvatura de la Tierra y datos geográficos de la API del IBGE.",
             "date": "2025-12",
             "types": ["web", "api"],
-            "category": "academic",
+            "category": "personal",
             "featured": true,
             "cardTechnologies": ["React", "Express", "Leaflet"],
             "role": "Full stack",
@@ -283,7 +283,7 @@
             "summary": "Aplicación de control de gastos personales con CRUD completo (crear, listar, editar y eliminar) usando MongoDB.",
             "date": "2025-06",
             "types": ["web", "api"],
-            "category": "academic",
+            "category": "personal",
             "featured": false,
             "cardTechnologies": ["React", "Express", "MongoDB"],
             "role": "Full stack",
@@ -374,7 +374,7 @@
             "summary": "Conversor de unidades de longitud, peso y temperatura, con interfaz simple e intercambio rápido entre unidad de origen y destino.",
             "date": "2024-09",
             "types": ["web"],
-            "category": "academic",
+            "category": "personal",
             "featured": false,
             "cardTechnologies": ["React", "TypeScript"],
             "role": "Frontend",
@@ -540,7 +540,7 @@
         {
             "id": "01a210bc-22e7-7c28-81a6-6ff53112a53e",
             "title": "ProconChat Jacareí",
-            "summary": "Chatbot de WhatsApp que orienta al consumidor por los flujos del PROCON de Jacareí y agenda atención presencial, con panel web para el equipo e IA local.",
+            "summary": "ABP del 6.º semestre: chatbot de WhatsApp que guía al consumidor por los flujos del PROCON de Jacareí, con panel web e IA local.",
             "date": "2026-11",
             "types": ["web", "api", "bot"],
             "category": "academic",
@@ -611,7 +611,6 @@
                     ]
                 }
             ],
-            "demoUrl": "https://3.150.166.93.sslip.io",
             "repositoryUrl": "https://github.com/Steel-Hard/ProconChat_Jacarei",
             "images": [
                 {
@@ -753,6 +752,587 @@
             ],
             "related": [],
             "updatedAt": "2026-11-25"
+        },
+        {
+            "id": "01a23cad-561c-736e-97e7-534f0f3e20bf",
+            "title": "Covidinho",
+            "summary": "ABP del 1.er semestre: sitio con datos y gráficos sobre la COVID persistente en el Valle del Paraíba, hecho con Vanguarda para apoyar notas periodísticas.",
+            "date": "2023-06",
+            "types": ["web"],
+            "category": "academic",
+            "featured": false,
+            "cardTechnologies": ["Flask", "MySQL", "JavaScript"],
+            "role": "Full stack",
+            "duration": "3 meses",
+            "team": "8 personas",
+            "status": "completed",
+            "stack": [
+                {
+                    "category": "frontend",
+                    "items": [
+                        {
+                            "name": "JavaScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "HTML5"
+                        },
+                        {
+                            "name": "CSS3"
+                        },
+                        {
+                            "name": "Jinja2"
+                        }
+                    ]
+                },
+                {
+                    "category": "backend",
+                    "items": [
+                        {
+                            "name": "Python",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Flask"
+                        },
+                        {
+                            "name": "MySQL"
+                        }
+                    ]
+                },
+                {
+                    "category": "tooling",
+                    "items": [
+                        {
+                            "name": "Figma"
+                        },
+                        {
+                            "name": "Git"
+                        }
+                    ]
+                }
+            ],
+            "repositoryUrl": "https://github.com/Equipe-CodeLand/API-2023.1",
+            "images": [
+                {
+                    "large": {
+                        "src": "images/projects/01a23cad-561c-736e-97e7-534f0f3e20bf/1-large.webp",
+                        "width": 1280,
+                        "height": 720
+                    },
+                    "small": {
+                        "src": "images/projects/01a23cad-561c-736e-97e7-534f0f3e20bf/1-small.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "alt": "Página de inicio de Covidinho con el título Covid Longa e ilustraciones del virus"
+                }
+            ],
+            "documents": [
+                {
+                    "id": "01a23cad-561c-79ca-a5fb-85bb7055e5cf",
+                    "name": "README.md",
+                    "format": "markdown",
+                    "translated": true,
+                    "updatedAt": "2026-12-03"
+                }
+            ],
+            "related": [],
+            "updatedAt": "2026-12-03"
+        },
+        {
+            "id": "01a23cad-561c-79a0-972a-87d1dac69532",
+            "title": "CallNet",
+            "summary": "ABP del 2.º semestre: sistema de tickets de soporte para internet fija, con pantallas de cliente, agente y administrador e informes.",
+            "date": "2023-11",
+            "types": ["web", "api"],
+            "category": "academic",
+            "featured": false,
+            "cardTechnologies": ["React", "Express", "MySQL"],
+            "role": "Full stack",
+            "duration": "3 meses",
+            "team": "7 personas",
+            "status": "completed",
+            "stack": [
+                {
+                    "category": "frontend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "React"
+                        },
+                        {
+                            "name": "Materialize CSS"
+                        },
+                        {
+                            "name": "React Google Charts"
+                        }
+                    ]
+                },
+                {
+                    "category": "backend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Node.js"
+                        },
+                        {
+                            "name": "Express"
+                        },
+                        {
+                            "name": "TypeORM"
+                        },
+                        {
+                            "name": "MySQL"
+                        },
+                        {
+                            "name": "JWT"
+                        }
+                    ]
+                },
+                {
+                    "category": "tooling",
+                    "items": [
+                        {
+                            "name": "Figma"
+                        },
+                        {
+                            "name": "Git"
+                        }
+                    ]
+                }
+            ],
+            "repositoryUrl": "https://github.com/Equipe-CodeLand/API-2023.2",
+            "images": [
+                {
+                    "large": {
+                        "src": "images/projects/01a23cad-561c-79a0-972a-87d1dac69532/1-large.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "small": {
+                        "src": "images/projects/01a23cad-561c-79a0-972a-87d1dac69532/1-small.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "alt": "Pantalla de inicio de sesión de CallNet con el logo de globo y los campos de correo y contraseña"
+                }
+            ],
+            "documents": [
+                {
+                    "id": "01a23cad-561c-7ba8-b347-10878b014fa0",
+                    "name": "README.md",
+                    "format": "markdown",
+                    "translated": true,
+                    "updatedAt": "2026-12-03"
+                }
+            ],
+            "related": [],
+            "updatedAt": "2026-12-03"
+        },
+        {
+            "id": "01a23cad-561d-78c5-b79f-09575661fb36",
+            "title": "Gestión de Activos",
+            "summary": "ABP del 3.er semestre: plataforma de gestión de activos de una empresa, con registro, historial de mantenimientos, dashboard y alertas de vencimiento.",
+            "date": "2024-06",
+            "types": ["web", "api"],
+            "category": "academic",
+            "featured": false,
+            "cardTechnologies": ["React", "Spring Boot", "MySQL"],
+            "role": "Full stack",
+            "duration": "3 meses",
+            "team": "7 personas",
+            "status": "completed",
+            "stack": [
+                {
+                    "category": "frontend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "React"
+                        },
+                        {
+                            "name": "CSS Modules"
+                        },
+                        {
+                            "name": "Bootstrap"
+                        }
+                    ]
+                },
+                {
+                    "category": "backend",
+                    "items": [
+                        {
+                            "name": "Java",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Spring Boot"
+                        },
+                        {
+                            "name": "Spring Security"
+                        },
+                        {
+                            "name": "MySQL"
+                        },
+                        {
+                            "name": "JWT"
+                        }
+                    ]
+                },
+                {
+                    "category": "tooling",
+                    "items": [
+                        {
+                            "name": "Maven"
+                        },
+                        {
+                            "name": "Figma"
+                        },
+                        {
+                            "name": "Git"
+                        }
+                    ]
+                }
+            ],
+            "repositoryUrl": "https://github.com/Equipe-CodeLand/API-2024.1",
+            "images": [
+                {
+                    "large": {
+                        "src": "images/projects/01a23cad-561d-78c5-b79f-09575661fb36/1-large.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "small": {
+                        "src": "images/projects/01a23cad-561d-78c5-b79f-09575661fb36/1-small.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "alt": "Lista de activos con filtros por estado y la etiqueta de vencido, disponible u ocupado en cada ítem"
+                }
+            ],
+            "documents": [
+                {
+                    "id": "01a23cad-561e-7770-8b99-128ebcba3d2b",
+                    "name": "README.md",
+                    "format": "markdown",
+                    "translated": true,
+                    "updatedAt": "2026-12-03"
+                }
+            ],
+            "related": [],
+            "updatedAt": "2026-12-03"
+        },
+        {
+            "id": "01a23cad-561e-7cf4-8760-fb1c3ced34af",
+            "title": "VitalU",
+            "summary": "ABP del 2.º semestre, recursado en la Fatec Jacareí: food tracker para registrar comidas, calcular calorías y seguir el consumo diario.",
+            "date": "2024-10",
+            "types": ["web", "api"],
+            "category": "academic",
+            "featured": false,
+            "cardTechnologies": ["React", "Express", "PostgreSQL"],
+            "role": "Full stack",
+            "duration": "2 meses",
+            "team": "6 personas",
+            "status": "completed",
+            "stack": [
+                {
+                    "category": "frontend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "React"
+                        },
+                        {
+                            "name": "Vite"
+                        },
+                        {
+                            "name": "styled-components"
+                        },
+                        {
+                            "name": "Recharts"
+                        }
+                    ]
+                },
+                {
+                    "category": "backend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Node.js"
+                        },
+                        {
+                            "name": "Express"
+                        },
+                        {
+                            "name": "PostgreSQL"
+                        },
+                        {
+                            "name": "JWT"
+                        }
+                    ]
+                },
+                {
+                    "category": "tooling",
+                    "items": [
+                        {
+                            "name": "ESLint"
+                        },
+                        {
+                            "name": "Figma"
+                        },
+                        {
+                            "name": "Trello"
+                        }
+                    ]
+                }
+            ],
+            "repositoryUrl": "https://github.com/Steel-Hard/VitalU",
+            "images": [
+                {
+                    "large": {
+                        "src": "images/projects/01a23cad-561e-7cf4-8760-fb1c3ced34af/1-large.webp",
+                        "width": 1600,
+                        "height": 900
+                    },
+                    "small": {
+                        "src": "images/projects/01a23cad-561e-7cf4-8760-fb1c3ced34af/1-small.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "alt": "Página de perfil de VitalU con los datos del cuerpo y la lista de alimentos del día"
+                }
+            ],
+            "documents": [
+                {
+                    "id": "01a23cad-561e-740a-be9a-eea1308a5753",
+                    "name": "README.md",
+                    "format": "markdown",
+                    "translated": true,
+                    "updatedAt": "2026-12-03"
+                }
+            ],
+            "related": [],
+            "updatedAt": "2026-12-03"
+        },
+        {
+            "id": "01a23cad-561e-7784-bb01-189194585419",
+            "title": "Azimuth",
+            "summary": "ABP del 4.º semestre: aplicación móvil que muestra en un mapa la ubicación de boyas en tiempo real, con historial e informes en CSV.",
+            "date": "2025-06",
+            "types": ["mobile", "api", "iot"],
+            "category": "academic",
+            "featured": false,
+            "cardTechnologies": ["React Native", "GraphQL", "MongoDB"],
+            "role": "Desarrollador de la aplicación móvil",
+            "duration": "3 meses",
+            "team": "5 personas",
+            "status": "completed",
+            "stack": [
+                {
+                    "category": "frontend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "React Native"
+                        },
+                        {
+                            "name": "Expo"
+                        },
+                        {
+                            "name": "Redux Toolkit"
+                        },
+                        {
+                            "name": "react-native-maps"
+                        }
+                    ]
+                },
+                {
+                    "category": "backend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Node.js"
+                        },
+                        {
+                            "name": "Express"
+                        },
+                        {
+                            "name": "GraphQL"
+                        },
+                        {
+                            "name": "MongoDB"
+                        }
+                    ]
+                },
+                {
+                    "category": "tooling",
+                    "items": [
+                        {
+                            "name": "Jest"
+                        },
+                        {
+                            "name": "Arduino"
+                        }
+                    ]
+                }
+            ],
+            "repositoryUrl": "https://github.com/jacksonrcmachado/AZIMUTH",
+            "images": [
+                {
+                    "large": {
+                        "src": "images/projects/01a23cad-561e-7784-bb01-189194585419/1-large.webp",
+                        "width": 1600,
+                        "height": 900
+                    },
+                    "small": {
+                        "src": "images/projects/01a23cad-561e-7784-bb01-189194585419/1-small.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "alt": "Tres pantallas de la aplicación Azimuth: entrada, mapa con el rastro de una boya e informes"
+                }
+            ],
+            "documents": [
+                {
+                    "id": "01a23cad-561e-7cc3-a9dd-f8f60a3268e2",
+                    "name": "README.md",
+                    "format": "markdown",
+                    "translated": true,
+                    "updatedAt": "2026-12-03"
+                }
+            ],
+            "related": [],
+            "updatedAt": "2026-12-03"
+        },
+        {
+            "id": "01a23cad-561e-7eff-9fdc-9938e2915fa0",
+            "title": "Kicker IQ",
+            "summary": "ABP del 5.º semestre: sistema de análisis del rendimiento físico de futbolistas, con perfiles de jugadores generados por Machine Learning.",
+            "date": "2026-06",
+            "types": ["web", "api", "data"],
+            "category": "academic",
+            "featured": false,
+            "cardTechnologies": ["scikit-learn", "ONNX Runtime", "Node.js"],
+            "role": "Machine Learning",
+            "duration": "2 meses",
+            "team": "7 personas",
+            "status": "completed",
+            "stack": [
+                {
+                    "category": "frontend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Next.js"
+                        },
+                        {
+                            "name": "React"
+                        },
+                        {
+                            "name": "Tailwind CSS"
+                        }
+                    ]
+                },
+                {
+                    "category": "backend",
+                    "items": [
+                        {
+                            "name": "TypeScript",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "Node.js"
+                        },
+                        {
+                            "name": "Express"
+                        },
+                        {
+                            "name": "MongoDB"
+                        },
+                        {
+                            "name": "PostgreSQL"
+                        },
+                        {
+                            "name": "ONNX Runtime"
+                        }
+                    ]
+                },
+                {
+                    "category": "tooling",
+                    "items": [
+                        {
+                            "name": "Python",
+                            "isProgrammingLanguage": true
+                        },
+                        {
+                            "name": "scikit-learn"
+                        },
+                        {
+                            "name": "Docker"
+                        },
+                        {
+                            "name": "Jest"
+                        }
+                    ]
+                }
+            ],
+            "repositoryUrl": "https://github.com/Steel-Hard/Kicker_IQ",
+            "images": [
+                {
+                    "large": {
+                        "src": "images/projects/01a23cad-561e-7eff-9fdc-9938e2915fa0/1-large.webp",
+                        "width": 989,
+                        "height": 556
+                    },
+                    "small": {
+                        "src": "images/projects/01a23cad-561e-7eff-9fdc-9938e2915fa0/1-small.webp",
+                        "width": 640,
+                        "height": 360
+                    },
+                    "alt": "Gráfico de dispersión con cuatro grupos de perfiles de atletas y los centroides marcados"
+                }
+            ],
+            "documents": [
+                {
+                    "id": "01a23cad-561e-7a41-acf9-6183f589afaf",
+                    "name": "README.md",
+                    "format": "markdown",
+                    "translated": true,
+                    "updatedAt": "2026-12-03"
+                }
+            ],
+            "related": [
+                {
+                    "id": "01a1323d-b9bc-73c0-8bac-2e93e30ee193"
+                }
+            ],
+            "updatedAt": "2026-12-03"
         }
     ]
 }

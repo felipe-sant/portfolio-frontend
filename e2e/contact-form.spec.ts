@@ -190,7 +190,7 @@ test.describe("formulário, estrutura", () => {
         const form = await openForm(page)
         const heading = page
             .getByRole("main")
-            .getByRole("heading", { level: 2, name: form.texts.emailHeading })
+            .getByRole("heading", { level: 2, name: form.texts.linkedinHeading })
         const formBox = await form.region.boundingBox()
         const channelsBox = await heading.boundingBox()
         const isWide = (page.viewportSize()?.width ?? 0) >= TWO_COLUMNS_MIN_WIDTH

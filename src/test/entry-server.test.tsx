@@ -52,17 +52,17 @@ const EXPECTED_BY_FILE: Record<
     },
     "pt-BR/contact.html": {
         heading: "Contato",
-        content: "E-mail direto",
+        content: "Enviar mensagem no LinkedIn",
         language: "pt-BR"
     },
     "en/contact.html": {
         heading: "Contact",
-        content: "Direct email",
+        content: "Message me on LinkedIn",
         language: "en"
     },
     "es/contact.html": {
         heading: "Contacto",
-        content: "Correo directo",
+        content: "Enviar mensaje por LinkedIn",
         language: "es"
     },
     "pt-BR/about.html": {
@@ -93,7 +93,12 @@ function buildHomeFiles() {
     const files: Record<string, unknown> = {}
 
     for (const language of ["pt-BR", "en", "es"]) {
-        files[`content/${language}/profile.json`] = buildProfile()
+        files[`content/${language}/profile.json`] = buildProfile({
+            links: {
+                github: "https://github.com/example",
+                linkedin: "https://www.linkedin.com/in/example"
+            }
+        })
         files[`content/${language}/timeline.json`] = {
             items: [
                 buildTimelineItemRecord({
@@ -162,11 +167,8 @@ describe("render", () => {
             if (expected.stack) {
                 expect(result.html).toMatch(new RegExp(`</h1><p[^>]*>${expected.stack}</p>`))
             }
-            if (file === "404.html") {
-                expect(result.html).not.toContain("contato@example.com")
-            } else {
-                expect(result.html).toContain("contato@example.com")
-            }
+            expect(result.html).not.toContain("contato@example.com")
+            expect(result.html).not.toContain("mailto:")
             expect(result.language).toBe(expected.language)
         }
     )
@@ -286,13 +288,14 @@ describe("render", () => {
 
             const { html, state } = await render(target)
 
-            expect(html).toContain('href="mailto:contato@example.com"')
+            expect(html).toContain('href="https://www.linkedin.com/in/example"')
+            expect(html).not.toContain("mailto:")
             expect(html).toContain("São José dos Campos · SP")
             expect(html).not.toContain("<form")
             expect(html).toContain(`href="/cv/cv-${file.split("/")[0]}.pdf"`)
             expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*aria-label="[^"]*CV[^"]*"/)
             expect(html).toContain('"@type":"ContactPage"')
-            expect(state).toContain("contato@example.com")
+            expect(state).not.toContain("contato@example.com")
         }
     )
 

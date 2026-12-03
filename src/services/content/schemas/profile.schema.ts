@@ -1,4 +1,4 @@
-import { array, boolean, email, object, optional, regex, string } from "zod/mini"
+import { array, boolean, object, optional, regex, string } from "zod/mini"
 import responsiveImageSchema from "@/services/content/schemas/responsiveImage.schema"
 import stackGroupSchema from "@/services/content/schemas/stackGroup.schema"
 import type Profile from "@/types/profile/Profile.types"
@@ -26,7 +26,6 @@ const profileSchema: ZodMiniType<Profile> = object({
     workPrinciples: array(string()),
     stack: array(stackGroupSchema),
     contact: object({
-        email: email(),
         responseTime: optional(
             object({
                 label: string(),

@@ -115,11 +115,7 @@ describe("buildLlmsFullTxt", () => {
         (language) => {
             const text = build(language)
 
-            expect(text).toContain(
-                content[language].resume
-                    .trimEnd()
-                    .replaceAll(content[language].profile.contact.email, contactUrl(language))
-            )
+            expect(text).toContain(content[language].resume.trimEnd())
             ;["md", "pdf"].forEach((format) =>
                 expect(text).toContain(
                     buildSeoUrl(FATEC_SITE_URL, FATEC_BASE_PATH, `cv/cv-${language}.${format}`)
@@ -136,12 +132,9 @@ describe("buildLlmsFullTxt", () => {
         expect(text).toContain(`### README.md\n\n${readme?.text.trimEnd()}\n\n---`)
     })
 
-    it.each(SUPPORTED_LANGUAGES)("%s não traz e-mail de nenhum idioma", (language) => {
+    it.each(SUPPORTED_LANGUAGES)("%s não traz endereço de e-mail", (language) => {
         const text = build(language)
 
-        SUPPORTED_LANGUAGES.forEach((other) =>
-            expect(text).not.toContain(content[other].profile.contact.email)
-        )
         expect(text).not.toMatch(EMAIL_PATTERN)
     })
 
@@ -154,34 +147,9 @@ describe("buildLlmsFullTxt", () => {
         }
     )
 
-    it("troca todas as ocorrências do e-mail no currículo pela URL de Contato", () => {
-        const { email } = content.en.profile.contact
-        const text = build("en", withResume("en", `# CV\n\n${email}\n\nEmail: ${email}\n`))
-
-        expect(text).toContain(`# CV\n\n${contactUrl("en")}\n\nEmail: ${contactUrl("en")}`)
-        expect(text).not.toContain(email)
-    })
-
     it("embute o currículo sem mudança quando ele não traz o e-mail", () => {
         const resume = "# CV\n\nSem endereço aqui."
 
         expect(build("es", withResume("es", `${resume}\n`))).toContain(`\n\n${resume}\n`)
-    })
-
-    it("embute o currículo sem mudança quando o perfil não tem e-mail", () => {
-        const resume = "# CV\n\nSem endereço aqui."
-        const source: SeoContent = {
-            ...content,
-            "pt-BR": {
-                ...content["pt-BR"],
-                resume: `${resume}\n`,
-                profile: {
-                    ...content["pt-BR"].profile,
-                    contact: { ...content["pt-BR"].profile.contact, email: "" }
-                }
-            }
-        }
-
-        expect(build("pt-BR", source)).toContain(`\n\n${resume}\n`)
     })
 })

@@ -50,18 +50,12 @@
             "label": "Contato",
             "cta": "Entrar em contato"
         },
-        "copyEmail": {
-            "idle": "Copiar e-mail",
-            "copied": "E-mail copiado",
-            "failed": "Não foi possível copiar"
-        },
         "social": {
             "heading": "Redes",
             "github": "GitHub",
             "githubName": "GitHub de {{name}} (abre em nova aba)",
             "linkedin": "LinkedIn",
-            "linkedinName": "LinkedIn de {{name}} (abre em nova aba)",
-            "emailName": "Enviar e-mail para {{name}}"
+            "linkedinName": "LinkedIn de {{name}} (abre em nova aba)"
         },
         "navigation": {
             "label": "Rodapé",

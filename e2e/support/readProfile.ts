@@ -1,7 +1,6 @@
 import readContent from "./readContent"
 
 type Profile = {
-    email: string
     github: string
     linkedin: string
     availabilityLabel: string
@@ -65,12 +64,10 @@ function readProfile(language: string): Profile {
         throw new Error("profile.json inválido")
     }
 
-    const contact = readRecord(content, "contact")
     const links = readRecord(content, "links")
     const availability = readRecord(content, "availability")
 
     return {
-        email: readText(contact, "email"),
         github: readText(links, "github"),
         linkedin: readText(links, "linkedin"),
         availabilityLabel: readText(availability, "label"),

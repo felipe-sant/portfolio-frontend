@@ -1,6 +1,6 @@
 ## Context
 
-Academic project to practice complete CRUD operations (create, list, edit, delete) with a NoSQL database, building both the frontend and the API.
+Personal project to practice complete CRUD operations (create, list, edit, delete) with a NoSQL database, building both the frontend and the API.
 
 ## My role
 

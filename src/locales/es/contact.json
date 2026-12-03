@@ -1,18 +1,19 @@
 {
     "meta": {
         "title": "Contacto · Luiz Felipe dos Santos",
-        "description": "Cómo hablar con Luiz Felipe dos Santos: correo electrónico y currículo.",
+        "description": "Cómo hablar con Luiz Felipe dos Santos: LinkedIn y currículo.",
         "imageAlt": "Gato junto al nombre Luiz Felipe dos Santos y el título Contacto"
     },
     "heading": "Contacto",
     "lede": {
-        "direct": "Proyecto, freelance o empleo: escribe a mi correo contándome el contexto y el plazo.",
+        "direct": "Proyecto, freelance o empleo: escríbeme por LinkedIn contándome el contexto y el plazo.",
         "form": "Cuéntame el alcance, el plazo y lo que ya existe."
     },
     "channels": {
-        "email": {
-            "heading": "Correo directo",
-            "send": "Enviar correo"
+        "linkedin": {
+            "heading": "LinkedIn",
+            "send": "Enviar mensaje por LinkedIn",
+            "sendName": "Enviar mensaje por LinkedIn (se abre en una pestaña nueva)"
         },
         "location": {
             "heading": "Ubicación"
@@ -59,7 +60,7 @@
         "submit": "Enviar mensaje",
         "sending": "Enviando",
         "privacyNote": "Sin newsletter y sin registro.",
-        "sendError": "No pude enviar tu mensaje. Inténtalo de nuevo o escribe al correo de esta página.",
+        "sendError": "No pude enviar tu mensaje. Inténtalo de nuevo o escríbeme por LinkedIn.",
         "sent": {
             "heading": "Mensaje enviado",
             "description": "Recibí tu mensaje y respondo al correo que indicaste.",

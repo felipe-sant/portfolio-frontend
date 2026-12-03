@@ -141,7 +141,10 @@ for (const language of LANGUAGES) {
         test(`RF-PROJECTS-01, RF-PROJECTS-27, A11Y-G01, A11Y-G02: ${language} traz título, descrição, h1, introdução e os blocos na ordem do documento`, async ({
             page
         }) => {
-            const projects = loadProjects(language)
+            const projects = sortProjects(loadProjects(language), "recent", language).slice(
+                0,
+                BATCH
+            )
             await openProjects(page, language)
             const view = getProjectsView(page, language)
 
@@ -1441,6 +1444,7 @@ test.describe("sem JavaScript", () => {
         test(`NF-CO-03, NF-IA-01, NF-IA-08, RF-PROJECTS-30: ${language} traz h1, introdução, controles, os cards do primeiro lote e o JSON-LD sem JavaScript`, async ({
             page
         }) => {
+            const total = loadProjects(language).length
             const projects = sortProjects(loadProjects(language), "recent", language).slice(
                 0,
                 BATCH
@@ -1454,7 +1458,7 @@ test.describe("sem JavaScript", () => {
             await expect(view.filtersButton).toBeVisible()
             await expect(view.typeGroup).toBeVisible()
             await expect(view.categoryGroup).toBeVisible()
-            await expect(view.status).toHaveText(view.texts.count(projects.length, projects.length))
+            await expect(view.status).toHaveText(view.texts.count(projects.length, total))
             await expect(view.cardLinks).toHaveText(projects.map((project) => project.title))
             for (const [index, project] of projects.entries()) {
                 await expect(view.cardLinks.nth(index)).toHaveAttribute(
@@ -1526,6 +1530,11 @@ test.describe("resumo inteiro do card", () => {
 
                 await openProjects(page, language)
                 const view = getProjectsView(page, language)
+                while ((await view.loadMore.count()) > 0) {
+                    const shown = await view.cards.count()
+                    await view.loadMore.click()
+                    await expect(view.cards).toHaveCount(Math.min(shown + BATCH, projects.length))
+                }
 
                 await expect(view.cards).toHaveCount(projects.length)
                 for (const [index, project] of projects.entries()) {

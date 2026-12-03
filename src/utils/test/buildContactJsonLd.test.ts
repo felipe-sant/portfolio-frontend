@@ -4,7 +4,7 @@ import buildContactJsonLd from "@/utils/buildContactJsonLd"
 
 const LABELS = {
     title: "Contato · Luiz Felipe dos Santos",
-    description: "Como falar com Luiz Felipe dos Santos: e-mail e currículo.",
+    description: "Como falar com Luiz Felipe dos Santos: LinkedIn e currículo.",
     name: "Luiz Felipe dos Santos"
 }
 const SITE_URL = "http://localhost:5173"
@@ -23,17 +23,16 @@ describe("buildContactJsonLd", () => {
         })
     })
 
-    it("usa o @id único da Person e o e-mail sem mailto", () => {
+    it("usa o @id único da Person e não expõe e-mail", () => {
         const profile = buildProfile()
         const jsonLd = buildContactJsonLd("en", LABELS, profile)
 
         expect(jsonLd.mainEntity).toMatchObject({
             "@type": "Person",
             "@id": `${SITE_URL}/#person`,
-            name: LABELS.name,
-            email: profile.contact.email
+            name: LABELS.name
         })
-        expect(JSON.stringify(jsonLd.mainEntity)).not.toContain("mailto:")
+        expect(JSON.stringify(jsonLd)).not.toMatch(/email|mailto:/)
     })
 
     it("lista em sameAs só as redes presentes", () => {
@@ -50,12 +49,11 @@ describe("buildContactJsonLd", () => {
         expect(jsonLd.mainEntity).toEqual({
             "@type": "Person",
             "@id": `${SITE_URL}/#person`,
-            name: LABELS.name,
-            email: profile.contact.email
+            name: LABELS.name
         })
     })
 
-    it("sem perfil não lança e omite email e sameAs", () => {
+    it("sem perfil não lança e omite sameAs", () => {
         const jsonLd = buildContactJsonLd("pt-BR", LABELS)
 
         expect(jsonLd.mainEntity).toEqual({
