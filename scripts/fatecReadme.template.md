@@ -6,18 +6,21 @@ Software Multiplataforma da Fatec Jacareí, para a entrega do portfólio.
 **Turma:** 1º semestre de 2024, na Fatec Jacareí. Comecei o curso
 em 2023, na Fatec São José dos Campos, e ao me transferir para Jacareí refiz alguns semestres.
 
+## Pitch do 6º semestre
+
+Apresentação do ProconChat Jacareí, projeto da ABP do 6º semestre.
+**[Assistir ao pitch no YouTube](https://www.youtube.com/watch?v=VKNxAuCcAuQ)**
+
+[![Pitch do ProconChat Jacareí, ABP do 6º semestre](https://img.youtube.com/vi/VKNxAuCcAuQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=VKNxAuCcAuQ)
+
+## Portfólio
+
 **Acesse o portfólio:** <https://fatec-jacarei-dsm-portfolio.github.io/ra2581392423047/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.png">
   <img src="docs/readme/home-light.png" alt="Tela Início do portfólio: status atual, título com a função e os botões Ver projetos e Baixar CV" width="100%">
 </picture>
-
-## Pitch do 6º semestre
-
-Apresentação do ProconChat Jacareí, projeto da ABP do 6º semestre, no YouTube:
-
-[![Pitch do ProconChat Jacareí, ABP do 6º semestre](https://img.youtube.com/vi/VKNxAuCcAuQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=VKNxAuCcAuQ)
 
 ## Versão publicada
 

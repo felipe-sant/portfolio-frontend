@@ -45,6 +45,25 @@ describe("renderFatecReadme", () => {
         )
     })
 
+    it("mostra o pitch logo depois da turma, antes da captura da tela Início", () => {
+        const result = renderFatecReadme(template, { tag: "v1.3.0", sha: "a1b2c3d" })
+        const classPosition = result.indexOf("**Turma:**")
+        const pitchPosition = result.indexOf("## Pitch do 6º semestre")
+        const screenshotPosition = result.indexOf("<picture>")
+
+        expect(classPosition).toBeGreaterThan(-1)
+        expect(pitchPosition).toBeGreaterThan(classPosition)
+        expect(pitchPosition).toBeLessThan(screenshotPosition)
+    })
+
+    it("traz o pitch também como link em texto para o YouTube", () => {
+        const result = renderFatecReadme(template, { tag: "v1.3.0", sha: "a1b2c3d" })
+
+        expect(result).toContain(
+            "**[Assistir ao pitch no YouTube](https://www.youtube.com/watch?v=VKNxAuCcAuQ)**"
+        )
+    })
+
     it("não deixa marcador sem trocar", () => {
         const result = renderFatecReadme(template, { tag: "v1.3.0", sha: "a1b2c3d" })
 
